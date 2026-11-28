@@ -92,4 +92,7 @@ tl.set({{}},{{}},{DUR});
 window.__timelines=window.__timelines||{{}};window.__timelines["root"]=tl;
 </script>
 </body></html>'''
-open("index.html","w").write(html)
+import os
+if os.environ.get("NOTITLE"):
+    html="\n".join(l for l in html.split("\n") if not any(k in l for k in ['id="title"','a_cork','a_t2','"#t1"','"#t2"','"#title span"']))
+open(os.environ.get("OUT","index.html"),"w").write(html)
