@@ -13,9 +13,11 @@ R=[
 ("37.2 – 40.8","","Kalau basuh pun tak luntur kaler dan corak","Tak Rasa Rimas","Pop lembut"),
 ("40.9 – 46.0","","Ibu ayah nak dapatkan boxer comel… beg kuning, cantik comel","Sesuai Untuk Daily Wear","Shimmer di hujung"),
 ]
+SIDE=['C','R','','R','','R','R','R','L','L','L','L']
 cards=[]
 for i,(t,tag,v,o,m) in enumerate(R,1):
-    pill=f'<span class="pill">{html.escape(o)}</span>' if o else ''
+    sd=SIDE[i-1]
+    pill=f'<div class="ov {sd}"><span class="tx">{html.escape(o)}</span>{"" if sd=="C" else "<i class=bar></i>"}</div>' if o else ''
     badge=f'<span class="hook">HOOK</span>' if tag else ''
     cards.append(f'''<div class="card{' hk' if tag else ''}"><div class="shot"><img src="frames/p{i}.jpg">{pill}<span class="num">{i}</span>{badge}</div>
 <div class="meta"><div class="time">{t}s</div><div class="vo">“{html.escape(v)}”</div>
@@ -31,8 +33,10 @@ h1{{margin:0;font-size:34px;letter-spacing:-.02em}} .sub{{margin:6px 0 22px;colo
 .card{{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e6e0d6;box-shadow:0 2px 10px rgba(0,0,0,.04)}}
 .card.hk{{outline:3px solid #e0a43a}}
 .shot{{position:relative;aspect-ratio:9/16;background:#000;overflow:hidden}} .shot img{{width:100%;height:100%;object-fit:cover;display:block}}
-.pill{{position:absolute;top:13%;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"Lexend Mega",sans-serif;font-weight:600;font-size:10.5px;letter-spacing:-.03em;color:#fff;
- padding:6px 12px;border-radius:999px;background:rgba(18,18,22,.4);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px)}}
+.ov{{position:absolute;top:12.5%;width:39%;}} .ov.C{{left:0;right:0;width:auto;text-align:center}} .ov.L{{left:15.7%;text-align:left}} .ov.R{{right:15.7%;text-align:right}}
+.ov .tx{{font-family:"Lexend Mega",sans-serif;font-weight:600;font-size:9.5px;line-height:1.3;letter-spacing:-.03em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}}
+.ov .bar{{display:block;width:16px;height:1.5px;background:#fff;margin-top:4px;border-radius:1px}} .ov.R .bar{{margin-left:auto}}
+.ref{{background:#fff;border:1px solid #e3ddd3;border-radius:16px;padding:16px 18px;margin-bottom:28px}} .ref h2{{margin:0 0 4px;font-size:18px}} .ref p{{margin:0 0 12px;color:#6b655c;font-size:14px}} .ref img{{width:100%;border-radius:10px;display:block}}
 .num{{position:absolute;left:10px;bottom:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-weight:700;font-size:15px}}
 .hook{{position:absolute;right:10px;bottom:12px;background:#e0a43a;color:#fff;font-weight:800;font-size:12px;padding:4px 9px;border-radius:6px;letter-spacing:.06em}}
 .meta{{padding:14px 16px 16px}} .time{{font-weight:700;font-size:16px;margin-bottom:6px}}
@@ -41,6 +45,7 @@ h1{{margin:0;font-size:34px;letter-spacing:-.02em}} .sub{{margin:6px 0 22px;colo
 </style></head><body><div class="wrap">
 <h1>Storyboard V2 · Boxer Pokémon</h1>
 <div class="sub">±46 saat · 9:16 · Hook: panggil terus ibu ayah sambil tunjuk boxer, kemudian terus "dapat empat pieces" · Frame = gambar sebenar dari footage</div>
-<div class="rules"><span>Motion sikit: tiada punch / blur, drift perlahan sahaja</span><span>Habis cakap baru tukar</span><span>Warna &amp; suara asal kekal</span><span>Muzik latar lembut</span><span>Overlay: pill kaca, tengah atas</span></div>
+<div class="rules"><span>Motion sikit: tiada punch / blur, drift perlahan sahaja</span><span>Habis cakap baru tukar</span><span>Warna &amp; suara asal kekal</span><span>Muzik latar lembut</span><span>Overlay: teks putih kecil + garis nipis (gaya Brooch Misty)</span></div>
+<div class="ref"><h2>Rujukan: Brooch Misty</h2><p>Teks putih kecil, font Lexend Mega, tanpa kotak · garis putih nipis di bawah · overlay pertama di tengah, yang lain di atas kanan / kiri · satu take, motion sangat sikit</p><img src="ref_brooch_misty.jpg"></div>
 <div class="grid">{"".join(cards)}</div></div></body></html>'''
 open("storyboard.html","w").write(doc)
