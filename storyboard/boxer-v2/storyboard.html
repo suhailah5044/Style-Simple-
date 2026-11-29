@@ -1,63 +1,65 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:"Lexend Mega";src:url("LexendMega.woff2") format("woff2");font-weight:100 900;}
 *{box-sizing:border-box} body{margin:0;background:#f4f1ec;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1b18;}
-.wrap{width:1400px;padding:44px 48px 52px;}
-h1{margin:0;font-size:34px;letter-spacing:-.02em} .sub{margin:6px 0 22px;color:#6b655c;font-size:17px}
-.rules{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px} .rules span{background:#fff;border:1px solid #e3ddd3;border-radius:999px;padding:7px 14px;font-size:14px;color:#3d3933}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e6e0d6;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-.card.hk{outline:3px solid #e0a43a}
+.wrap{width:1400px;padding:44px 48px 52px;} h1{margin:0;font-size:34px;letter-spacing:-.02em} .sub{margin:6px 0 18px;color:#6b655c;font-size:17px}
+.rules{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px} .rules span{background:#fff;border:1px solid #e3ddd3;border-radius:999px;padding:7px 14px;font-size:14px;color:#3d3933}
+.ref{background:#fff;border:1px solid #e3ddd3;border-radius:16px;padding:14px 16px;margin-bottom:26px;display:flex;gap:16px;align-items:center} .ref img{width:62%;border-radius:10px} .ref h2{margin:0 0 6px;font-size:18px} .ref p{margin:0;color:#6b655c;font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e6e0d6} .card.hk{outline:3px solid #e0a43a} .card.mv{outline:3px solid #2f6fe0}
 .shot{position:relative;aspect-ratio:9/16;background:#000;overflow:hidden} .shot img{width:100%;height:100%;object-fit:cover;display:block}
-.ov{position:absolute;top:12.5%;width:39%;} .ov.C{left:0;right:0;width:auto;text-align:center} .ov.L{left:15.7%;text-align:left} .ov.R{right:15.7%;text-align:right}
-.ov .tx{font-family:"Lexend Mega",sans-serif;font-weight:600;font-size:9.5px;line-height:1.3;letter-spacing:-.03em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.ov .bar{display:block;width:16px;height:1.5px;background:#fff;margin-top:4px;border-radius:1px} .ov.R .bar{margin-left:auto}
-.ref{background:#fff;border:1px solid #e3ddd3;border-radius:16px;padding:16px 18px;margin-bottom:28px} .ref h2{margin:0 0 4px;font-size:18px} .ref p{margin:0 0 12px;color:#6b655c;font-size:14px} .ref img{width:100%;border-radius:10px;display:block}
-.num{position:absolute;left:10px;bottom:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-weight:700;font-size:15px}
-.hook{position:absolute;right:10px;bottom:12px;background:#e0a43a;color:#fff;font-weight:800;font-size:12px;padding:4px 9px;border-radius:6px;letter-spacing:.06em}
-.mo{position:absolute;right:10px;top:10px;background:#2f6fe0;color:#fff;font-weight:800;font-size:11px;padding:4px 8px;border-radius:6px;letter-spacing:.05em}
-.card.mv{outline:3px solid #2f6fe0} .card.hk{outline:3px solid #e0a43a}
-.meta{padding:14px 16px 16px} .time{font-weight:700;font-size:16px;margin-bottom:6px}
-.vo{font-size:14px;line-height:1.4;color:#3d3933;min-height:58px;margin-bottom:10px}
-.row{display:flex;flex-direction:column;gap:1px;font-size:13px;margin-top:6px} .row b{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#9a9286} .row i{color:#aaa}
+.ov{position:absolute;top:12.5%;width:39%} .ov.C{left:20%;right:20%;width:auto;text-align:center} .ov.L{left:15.7%;text-align:left} .ov.R{right:15.7%;text-align:right}
+.ov .tx{font-family:"Lexend Mega",sans-serif;font-weight:600;font-size:7.6px;line-height:1.3;letter-spacing:-.03em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ov .bar{display:block;width:13px;height:1.3px;background:#fff;margin-top:3px} .ov.R .bar{margin-left:auto}
+.num{position:absolute;left:8px;bottom:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-weight:700;font-size:13px}
+.hook{position:absolute;right:8px;bottom:10px;background:#e0a43a;color:#fff;font-weight:800;font-size:11px;padding:3px 8px;border-radius:6px}
+.mo{position:absolute;right:8px;top:8px;background:#2f6fe0;color:#fff;font-weight:800;font-size:10px;padding:3px 7px;border-radius:6px}
+.meta{padding:11px 13px 13px} .time{font-weight:700;font-size:14px;margin-bottom:5px} .vo{font-size:12.5px;line-height:1.4;color:#3d3933;min-height:52px;margin-bottom:6px}
+.row{display:flex;flex-direction:column;font-size:12px;margin-top:5px} .row b{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#9a9286} .row i{color:#aaa}
 </style></head><body><div class="wrap">
 <h1>Storyboard V2 · Boxer Pokémon</h1>
-<div class="sub">±46 saat · 9:16 · Hook: panggil terus ibu ayah sambil tunjuk boxer, kemudian terus "dapat empat pieces" · Frame = gambar sebenar dari footage</div>
-<div class="rules"><span>Motion 4 kali sahaja (biru) · tiada drift, punch atau blur</span><span>Habis cakap baru tukar</span><span>Warna &amp; suara asal kekal</span><span>Muzik latar lembut</span><span>Overlay: teks putih kecil + garis nipis (gaya Brooch Misty)</span></div>
-<div class="ref"><h2>Rujukan: Brooch Misty</h2><p>Teks putih kecil, font Lexend Mega, tanpa kotak · garis putih nipis di bawah · overlay pertama di tengah, yang lain di atas kanan / kiri · satu take, motion sangat sikit</p><img src="ref_brooch_misty.jpg"></div>
+<div class="sub">46.1 saat · 9:16 · Hook: “Saya beli untuk anak ni corak Pokemon, comel cantik” · Frame = gambar sebenar footage (panel 1 = frame pertama hook)</div>
+<div class="rules"><span>Motion 4 kali sahaja (biru)</span><span>Habis cakap baru tukar</span><span>Warna &amp; suara asal kekal</span><span>Muzik latar V2: 98 BPM, melodi berbeza</span><span>Overlay gaya Brooch Misty</span></div>
+<div class="ref"><img src="ref_brooch_misty.jpg"><div><h2>Rujukan: Brooch Misty</h2><p>Teks putih kecil Lexend Mega, tanpa kotak · garis putih nipis di bawah · overlay pertama di tengah, lain-lain atas kanan / kiri · motion sangat sikit</p></div></div>
 <div class="grid"><div class="card hk"><div class="shot"><img src="frames/p1.jpg"><div class="ov C"><span class="tx">Design Kartun Menarik</span></div><span class="num">1</span><span class="hook">HOOK</span><span class="mo">MOTION 1</span></div>
-<div class="meta"><div class="time">0.0 – 5.6s</div><div class="vo">“Kalau ibu ayah tengah cari boxer untuk anak, tahun depan nak beli spender baru”</div>
-<div class="row"><b>Overlay</b><span>Design Kartun Menarik</span></div>
-<div class="row"><b>Motion / SFX</b><span>MOTION 1: zoom halus 1.06→1.0 · shimmer</span></div></div></div><div class="card mv"><div class="shot"><img src="frames/p2.jpg"><div class="ov R"><span class="tx">4 Pcs Dalam 1 Pack</span><i class=bar></i></div><span class="num">2</span><span class="mo">MOTION 2</span></div>
-<div class="meta"><div class="time">5.6 – 8.5s</div><div class="vo">“Kalau korang beli satu set ni, dapat empat pieces”</div>
-<div class="row"><b>Overlay</b><span>4 Pcs Dalam 1 Pack</span></div>
-<div class="row"><b>Motion / SFX</b><span>MOTION 2: zoom-in perlahan 1.0→1.05 · whoosh lembut</span></div></div></div><div class="card mv"><div class="shot"><img src="frames/p3.jpg"><span class="num">3</span><span class="mo">MOTION 3</span></div>
-<div class="meta"><div class="time">8.5 – 11.8s</div><div class="vo">“Saya beli untuk anak ni corak Pokemon, comel cantik”</div>
+<div class="meta"><div class="time">0.0 – 3.3s</div><div class="vo">“Saya beli untuk anak ni corak Pokemon, comel cantik”</div>
+<div class="row"><b>Overlay</b><span>Design Kartun Menarik (tengah)</span></div>
+<div class="row"><b>Motion / SFX</b><span>MOTION 1: zoom halus 1.06→1.0 · shimmer</span></div></div></div><div class="card"><div class="shot"><img src="frames/p2.jpg"><span class="num">2</span></div>
+<div class="meta"><div class="time">3.3 – 8.9s</div><div class="vo">“Kalau ibu ayah tengah cari boxer untuk anak, tahun depan nak beli spender baru”</div>
 <div class="row"><b>Overlay</b><span><i>tiada</i></span></div>
-<div class="row"><b>Motion / SFX</b><span>MOTION 3: zoom-in perlahan (reveal Pikachu) · pop lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p4.jpg"><div class="ov R"><span class="tx">Kain Lembut</span><i class=bar></i></div><span class="num">4</span></div>
-<div class="meta"><div class="time">11.8 – 14.4s</div><div class="vo">“Kualiti sangat-sangat elok”</div>
-<div class="row"><b>Overlay</b><span>Kain Lembut</span></div>
+<div class="row"><b>Motion / SFX</b><span>Tiada motion · —</span></div></div></div><div class="card mv"><div class="shot"><img src="frames/p3.jpg"><div class="ov R"><span class="tx">4 Pcs Dalam 1 Pack</span><i class=bar></i></div><span class="num">3</span><span class="mo">MOTION 2</span></div>
+<div class="meta"><div class="time">8.9 – 11.8s</div><div class="vo">“Kalau korang beli satu set ni, dapat empat pieces”</div>
+<div class="row"><b>Overlay</b><span>4 Pcs Dalam 1 Pack (kanan)</span></div>
+<div class="row"><b>Motion / SFX</b><span>MOTION 2: zoom-in perlahan 1.0→1.05 · pop lembut · whoosh lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p4.jpg"><div class="ov R"><span class="tx">Kain Lembut</span><i class=bar></i></div><span class="num">4</span></div>
+<div class="meta"><div class="time">11.8 – 14.8s</div><div class="vo">“Kualiti sangat-sangat elok”</div>
+<div class="row"><b>Overlay</b><span>Kain Lembut (kanan)</span></div>
 <div class="row"><b>Motion / SFX</b><span>Tiada motion · pop lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p5.jpg"><span class="num">5</span></div>
-<div class="meta"><div class="time">14.5 – 17.0s</div><div class="vo">“Tengoklah design sangat-sangat comel”</div>
+<div class="meta"><div class="time">14.8 – 17.0s</div><div class="vo">“Tengoklah design sangat-sangat comel”</div>
 <div class="row"><b>Overlay</b><span><i>tiada</i></span></div>
-<div class="row"><b>Motion / SFX</b><span>Tiada motion</span></div></div></div><div class="card"><div class="shot"><img src="frames/p6.jpg"><div class="ov R"><span class="tx">Soft &amp; Comfortable</span><i class=bar></i></div><span class="num">6</span></div>
-<div class="meta"><div class="time">17.1 – 21.1s</div><div class="vo">“Cari yang betul-betul murah, cantik, berkualiti”</div>
-<div class="row"><b>Overlay</b><span>Soft &amp; Comfortable</span></div>
-<div class="row"><b>Motion / SFX</b><span>Tiada motion · pop lembut</span></div></div></div><div class="card mv"><div class="shot"><img src="frames/p7.jpg"><div class="ov R"><span class="tx">Harga Mesra Poket!</span><i class=bar></i></div><span class="num">7</span><span class="mo">MOTION 4</span></div>
-<div class="meta"><div class="time">21.3 – 24.2s</div><div class="vo">“Jahitan kemas, harga murah mampu milik”</div>
-<div class="row"><b>Overlay</b><span>Harga Mesra Poket!</span></div>
-<div class="row"><b>Motion / SFX</b><span>MOTION 4: zoom-in perlahan 1.0→1.05 · pop lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p8.jpg"><div class="ov R"><span class="tx">Pilihan 27 Design</span><i class=bar></i></div><span class="num">8</span></div>
-<div class="meta"><div class="time">24.5 – 28.6s</div><div class="vo">“Corak pun ada banyak… ambil corak Pokemon”</div>
-<div class="row"><b>Overlay</b><span>Pilihan 27 Design</span></div>
-<div class="row"><b>Motion / SFX</b><span>Tiada motion · whoosh lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p9.jpg"><div class="ov L"><span class="tx">Banyak Pilihan Saiz</span><i class=bar></i></div><span class="num">9</span></div>
-<div class="meta"><div class="time">28.6 – 33.0s</div><div class="vo">“Beli untuk anak 10 tahun, tengoklah cantik”</div>
-<div class="row"><b>Overlay</b><span>Banyak Pilihan Saiz</span></div>
-<div class="row"><b>Motion / SFX</b><span>Tiada motion · pop lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p10.jpg"><div class="ov L"><span class="tx">Selesa Dipakai</span><i class=bar></i></div><span class="num">10</span></div>
-<div class="meta"><div class="time">34.9 – 36.8s</div><div class="vo">“Sangat kualiti, memang elok, stretch tebal”</div>
-<div class="row"><b>Overlay</b><span>Selesa Dipakai</span></div>
-<div class="row"><b>Motion / SFX</b><span>Tiada motion · pop lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p11.jpg"><div class="ov L"><span class="tx">Tak Rasa Rimas</span><i class=bar></i></div><span class="num">11</span></div>
-<div class="meta"><div class="time">37.2 – 40.8s</div><div class="vo">“Kalau basuh pun tak luntur kaler dan corak”</div>
-<div class="row"><b>Overlay</b><span>Tak Rasa Rimas</span></div>
-<div class="row"><b>Motion / SFX</b><span>Tiada motion · pop lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p12.jpg"><div class="ov L"><span class="tx">Sesuai Untuk Daily Wear</span><i class=bar></i></div><span class="num">12</span></div>
-<div class="meta"><div class="time">40.9 – 46.0s</div><div class="vo">“Ibu ayah nak dapatkan boxer comel… beg kuning, cantik comel”</div>
-<div class="row"><b>Overlay</b><span>Sesuai Untuk Daily Wear</span></div>
-<div class="row"><b>Motion / SFX</b><span>Tiada motion · shimmer di hujung</span></div></div></div></div></div></body></html>
+<div class="row"><b>Motion / SFX</b><span>Tiada motion · —</span></div></div></div><div class="card"><div class="shot"><img src="frames/p6.jpg"><div class="ov R"><span class="tx">Soft &amp; Comfortable</span><i class=bar></i></div><span class="num">6</span></div>
+<div class="meta"><div class="time">17.0 – 21.1s</div><div class="vo">“Cari yang betul-betul murah, cantik, berkualiti”</div>
+<div class="row"><b>Overlay</b><span>Soft &amp; Comfortable (kanan)</span></div>
+<div class="row"><b>Motion / SFX</b><span>Tiada motion · pop lembut</span></div></div></div><div class="card mv"><div class="shot"><img src="frames/p7.jpg"><div class="ov R"><span class="tx">Harga Mesra Poket!</span><i class=bar></i></div><span class="num">7</span><span class="mo">MOTION 3</span></div>
+<div class="meta"><div class="time">21.1 – 24.4s</div><div class="vo">“Jahitan kemas, harga murah mampu milik”</div>
+<div class="row"><b>Overlay</b><span>Harga Mesra Poket! (kanan)</span></div>
+<div class="row"><b>Motion / SFX</b><span>MOTION 3: zoom-in perlahan 1.0→1.05 · pop lembut · whoosh lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p8.jpg"><div class="ov R"><span class="tx">Pilihan 27 Design</span><i class=bar></i></div><span class="num">8</span></div>
+<div class="meta"><div class="time">24.4 – 28.7s</div><div class="vo">“Corak pun ada banyak… ambil corak Pokemon, sangat comel”</div>
+<div class="row"><b>Overlay</b><span>Pilihan 27 Design (kanan)</span></div>
+<div class="row"><b>Motion / SFX</b><span>Tiada motion · pop lembut</span></div></div></div><div class="card mv"><div class="shot"><img src="frames/p9.jpg"><div class="ov L"><span class="tx">Banyak Pilihan Saiz</span><i class=bar></i></div><span class="num">9</span><span class="mo">MOTION 4</span></div>
+<div class="meta"><div class="time">28.7 – 32.6s</div><div class="vo">“Beli untuk anak 10 tahun, tengoklah cantik”</div>
+<div class="row"><b>Overlay</b><span>Banyak Pilihan Saiz (kiri)</span></div>
+<div class="row"><b>Motion / SFX</b><span>MOTION 4: zoom-in perlahan 1.0→1.05 · pop lembut · whoosh lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p10.jpg"><span class="num">10</span></div>
+<div class="meta"><div class="time">32.6 – 34.8s</div><div class="vo">“Ada macam-macam corak lagi dekat beg kuning”</div>
+<div class="row"><b>Overlay</b><span><i>tiada</i></span></div>
+<div class="row"><b>Motion / SFX</b><span>Tiada motion · —</span></div></div></div><div class="card"><div class="shot"><img src="frames/p11.jpg"><div class="ov L"><span class="tx">Selesa Dipakai</span><i class=bar></i></div><span class="num">11</span></div>
+<div class="meta"><div class="time">34.8 – 37.5s</div><div class="vo">“Sangat kualiti, memang elok, stretch tebal”</div>
+<div class="row"><b>Overlay</b><span>Selesa Dipakai (kiri)</span></div>
+<div class="row"><b>Motion / SFX</b><span>Tiada motion · pop lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p12.jpg"><div class="ov L"><span class="tx">Tak Rasa Rimas</span><i class=bar></i></div><span class="num">12</span></div>
+<div class="meta"><div class="time">37.5 – 41.0s</div><div class="vo">“Kalau basuh pun tak luntur kaler dan corak”</div>
+<div class="row"><b>Overlay</b><span>Tak Rasa Rimas (kiri)</span></div>
+<div class="row"><b>Motion / SFX</b><span>Tiada motion · pop lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p13.jpg"><div class="ov L"><span class="tx">Sesuai Untuk Daily Wear</span><i class=bar></i></div><span class="num">13</span></div>
+<div class="meta"><div class="time">41.0 – 45.2s</div><div class="vo">“Ibu ayah nak dapatkan boxer comel… beg kuning”</div>
+<div class="row"><b>Overlay</b><span>Sesuai Untuk Daily Wear (kiri)</span></div>
+<div class="row"><b>Motion / SFX</b><span>Tiada motion · pop lembut</span></div></div></div><div class="card"><div class="shot"><img src="frames/p14.jpg"><span class="num">14</span></div>
+<div class="meta"><div class="time">45.2 – 46.1s</div><div class="vo">“Cantik comel”</div>
+<div class="row"><b>Overlay</b><span><i>tiada</i></span></div>
+<div class="row"><b>Motion / SFX</b><span>Tiada motion · — · riser + shimmer hujung</span></div></div></div></div></div></body></html>
