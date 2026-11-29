@@ -1,4 +1,4 @@
-# Style Edit — Boxer Pokémon (gaya Brooch Misty: elegan, minimal, TIADA TEKS)
+# Style Edit — Boxer Pokémon (gaya Brooch Misty: elegan, minimal, overlay USP pill kaca)
 
 Template HyperFrames 9:16 (1080x1920, 30fps). Footage asal tak diubah warna, tiada grading/filter.
 
@@ -8,6 +8,11 @@ Template HyperFrames 9:16 (1080x1920, 30fps). Footage asal tak diubah warna, tia
 2. Pembukaan asal (Pikachu reveal) 0–14.18
 3. 21.62–53.28, buang ayat berulang (28.75–34.40) + tersasul/senyap kecil.
 Durasi akhir 46.1s.
+
+## Overlay USP (10, ikut storyboard)
+Pill kaca gelap lut sinar (`backdrop-filter: blur(14px)`, `rgba(18,18,22,.34)`, border putih 42%), teks *Lexend Mega* 600 34px putih, tengah atas (`top:250px`).
+Masuk: y 26→0 + scale .92→1 + blur 8→0 (0.55s expo.out) + SFX `ui_pop`. Keluar: naik + blur 0.25s.
+Senarai masa dalam `OV` di `build.py`. Tiada subtitle / CTA / sticker.
 
 ## Motion
 - Buka: zoom 1.16→1.0 + blur-in 12px→0 (0.45s).

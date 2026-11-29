@@ -93,3 +93,8 @@ save("sfx/ting.wav",x,0.5)
 d=1.6; t=T(d); x=flt(rng.standard_normal(len(t)),"band",[1200,8000])*(t/d)**2*np.minimum(1,(d-t)/0.08)
 save("sfx/riser.wav",x,0.55)
 print("ok")
+# ui pop untuk overlay masuk (lembut, 2 nota)
+x=np.zeros(int(SR*0.5))
+for off,m in ((0,84),(0.06,91)):
+    t=T(0.35); s=np.sin(2*np.pi*m2f(m)*t)*env(len(t),0.003,14); i=int(off*SR); x[i:i+len(s)]+=s
+save("sfx/ui_pop.wav",x,0.55)
