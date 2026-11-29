@@ -1,6 +1,6 @@
 # Peraturan edit video (wajib ikut)
 
-1. **Storyboard dulu.** Hantar storyboard (masa, visual/suara, overlay, motion, SFX) dan tunggu pengguna setuju sebelum render video.
+1. **Storyboard dulu, dalam bentuk GAMBAR.** Grid panel dengan frame sebenar dari footage, contoh overlay di atas frame, masa, ayat suara, overlay dan motion/SFX. Hantar gambar itu dan tunggu pengguna setuju sebelum render video.
 2. **Jangan banyak motion.** Kurangkan zoom, punch dan blur. Guna motion halus sahaja, dan hanya pada momen penting produk.
 3. **Habis cakap baru tukar.** Transisi, overlay seterusnya dan zoom baru hanya bermula selepas ayat habis (pada jeda senyap). Jangan potong atau tukar di tengah ayat.
 4. Jika brief bercanggah (contoh: ada senarai overlay tapi tulis "NO TEXT"), tanya dulu.
