@@ -1,18 +1,31 @@
 import sys
-from cut import seg
+from cut import seg,sr_time
 VER=int(sys.argv[1]) if len(sys.argv)>1 else 1
 import subprocess
 DUR=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','assets/footage.mp4']))//0.01/100
 USP=[("Korean Boy Aesthetic <span class=\"emo\">🇰🇷</span>","ui_blip"),("Loose Fit, Extra Chill!","ui_notif"),("Wide Leg Cutting!","swoosh"),
  ("Lightweight & Comfy!","glass_ting"),("Tak Nampak Sendat!","sub_boom"),("Easy Match With Anything!","ui_tap"),
  ("Simple Fit, Stylish Look!","ui_confirm"),("Daily OOTD Approved!","riser_shimmer"),("Banyak Colour Options!","coin")]
-# USP diagih sama rata selepas hook (3.6s) hingga hujung
-T0=3.6; step=(DUR-0.05-T0)/len(USP)
-O=[[round(T0+i*step,2),round(T0+(i+1)*step-0.1,2),t,sfx] for i,(t,sfx) in enumerate(USP)]
+# "Sesuai Untuk | Budak Sekolah Rendah!" keluar tepat masa disebut; 9 USP lain diagih sama rata
+# dalam ruang yang tinggal (selepas hook 3.6s hingga hujung).
+SR=sr_time(VER); SR[0]=max(SR[0],3.6)
+free=[[3.6,SR[0]-0.05],[SR[1]+0.1,DUR-0.05]]
+tot=sum(y-x for x,y in free)
+n0=round(len(USP)*(free[0][1]-free[0][0])/tot); n=[n0,len(USP)-n0]
+SR_END=SR[1] if n[1] else DUR-0.05          # tiada USP selepas -> overlay sekolah rendah kekal hingga hujung
+O=[];k=0
+for (x,y),c in zip(free,n):
+    st=(y-x)/c if c else 0
+    for j in range(c):
+        t,sfx=USP[k];k+=1
+        O.append([round(x+j*st,2),round(x+(j+1)*st-0.1,2),t,sfx])
+HOOK=round(SR[0]-0.05,2) if not n[0] else 3.5   # tiada USP sebelum sekolah rendah -> hook lebih lama
+O.append([SR[0],round(SR_END,2),"Sesuai Untuk | Budak Sekolah Rendah!","ui_confirm"])
+O.sort()
 VOL={"sub_boom":0.45,"swoosh":0.3,"riser_shimmer":0.38,"coin":0.35,"ui_tap":0.45,"glass_ting":0.35}
 def words(t):
     t=t.replace('<span class="emo">','<span~class="emo">')
-    return " ".join(f'<span class="k">{w.replace("~"," ")}</span>' for w in t.split(" "))
+    return " ".join("<br>" if w=="|" else f'<span class="k">{w.replace("~"," ")}</span>' for w in t.split(" "))
 ov=[];au=[];js=[]
 for i,(s,e,t,sfx) in enumerate(O):
     ov.append(f'<div id="w{i}" class="clip word" data-start="{s}" data-duration="{round(e-s,2)}"><div class="tx">{words(t)}</div><i class="bar"></i></div>')
@@ -43,7 +56,7 @@ html,body{{margin:0;background:#000;}}
 <body>
 <div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="{DUR}" data-fps="30">
   <div id="cam"><video id="footage" src="assets/footage.mp4" data-start="0" data-duration="{DUR}" data-has-audio="true" data-volume="1"></video></div>
-  <div id="title" class="clip" data-start="0" data-duration="3.5"><div class="l2">{words("Stylo Barrel Pant")}</div></div>
+  <div id="title" class="clip" data-start="0" data-duration="{HOOK}"><div class="l2">{words("Stylo Barrel Pant")}</div></div>
   {chr(10).join("  "+x for x in ov)}
   <audio id="ai1" src="sfx/riser_shimmer.wav" data-start="0.05" data-duration="1.0" data-volume="0.3"></audio>
   <audio id="ai2" src="sfx/sub_boom.wav" data-start="0.4" data-duration="1.0" data-volume="0.4"></audio>
@@ -54,7 +67,7 @@ html,body{{margin:0;background:#000;}}
 const tl=gsap.timeline({{paused:true}});
 tl.set("#cam",{{scale:1}},0);
 tl.fromTo("#title .l2 .k",{{opacity:0,scale:.4}},{{opacity:1,scale:1,duration:.4,ease:"back.out(2.8)",stagger:.12}},0.15);
-tl.to("#title .k",{{opacity:0,y:-10,duration:.22,ease:"power2.in"}},3.25);
+tl.to("#title .k",{{opacity:0,y:-10,duration:.22,ease:"power2.in"}},{HOOK-0.25:.2f});
 {chr(10).join(js)}
 tl.set({{}},{{}},{DUR});
 window.__timelines=window.__timelines||{{}};window.__timelines["root"]=tl;
