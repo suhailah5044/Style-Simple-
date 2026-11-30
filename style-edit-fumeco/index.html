@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Fredoka";src:url("assets/Fredoka.woff2") format("woff2");font-weight:300 700;}
+html,body{margin:0;background:#000;}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;}
+#cam{position:absolute;inset:0;transform-origin:50% 40%;}
+#cam video{width:100%;height:100%;object-fit:cover;display:block;}
+.word{position:absolute;z-index:5;}
+.word.T{top:170px;left:0;right:0;text-align:center;}
+.word.TR{top:405px;right:96px;text-align:right;}
+.word.TR .tx{text-align:right;} .word.TR .dot{display:none;}
+.word .tx{display:inline-flex;align-items:center;gap:12px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:34px;line-height:1.2;
+  letter-spacing:.04em;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5),0 0 2px rgba(0,0,0,.35);opacity:0;}
+.word .dot{width:12px;height:12px;border-radius:50%;background:#ff6fa5;box-shadow:0 0 10px rgba(255,111,165,.9);flex:none;}
+.word b.p{color:#ffb3cf;font-weight:600} .word b.b{color:#a9d4ff;font-weight:600}
+.stk{position:absolute;z-index:6;opacity:0;}
+.stk img{display:block;width:100%;border-radius:26px;border:4px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.35);}
+</style></head>
+<body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="39.4" data-fps="30">
+  <div id="cam"><video id="footage" src="assets/footage.mp4" data-start="0" data-duration="39.4" data-has-audio="true" data-volume="1"></video></div>
+  <div id="w0" class="clip word T" data-start="3.55" data-duration="2.0"><span class="tx"><i class="dot"></i>Bye Bau Hapak &amp; Kepam</span></div>
+  <div id="w1" class="clip word T" data-start="6.35" data-duration="1.5"><span class="tx"><i class="dot"></i>Khas Untuk Fabrik</span></div>
+  <div id="w2" class="clip word T" data-start="8.0" data-duration="5.9"><span class="tx"><i class="dot"></i>Sesuai Untuk</span></div>
+  <div id="w3" class="clip word T" data-start="16.3" data-duration="1.8"><span class="tx"><i class="dot"></i>Spray 1–2 Kali Je</span></div>
+  <div id="w4" class="clip word T" data-start="18.15" data-duration="1.6"><span class="tx"><i class="dot"></i>Wangi Melekat!</span></div>
+  <div id="w5" class="clip word T" data-start="19.8" data-duration="1.05"><span class="tx"><i class="dot"></i>Soft &amp; Lembut</span></div>
+  <div id="w6" class="clip word T" data-start="21.4" data-duration="3.8"><span class="tx"><i class="dot"></i>2 Haruman <b class=p>Pink</b> &amp; <b class=b>Biru</b></span></div>
+  <div id="w7" class="clip word T" data-start="26.6" data-duration="3.2"><span class="tx"><i class="dot"></i>Spray Pagi, Balik Rumah Wangi</span></div>
+  <div id="w8" class="clip word T" data-start="30.0" data-duration="1.85"><span class="tx"><i class="dot"></i>Buka Pintu Terus Wangi!</span></div>
+  <div id="w9" class="clip word TR" data-start="32.45" data-duration="2.2"><span class="tx"><i class="dot"></i>400ML<br>Super Jimat</span></div>
+  <div id="logo" class="clip stk" style="top:150px;left:50%;width:420px;margin-left:-210px" data-start="0.25" data-duration="2.65"><img src="assets/logo.png"></div>
+  <div id="i_sofa" class="clip stk" style="top:250px;left:216px;width:150px" data-start="9.35" data-duration="4.55"><img src="assets/ic_sofa.png"></div>
+  <div id="i_baju" class="clip stk" style="top:250px;left:386px;width:150px" data-start="10.65" data-duration="3.25"><img src="assets/ic_baju.png"></div>
+  <div id="i_tud" class="clip stk" style="top:250px;left:556px;width:150px" data-start="11.65" data-duration="2.25"><img src="assets/ic_tudung.png"></div>
+  <div id="i_cad" class="clip stk" style="top:250px;left:726px;width:150px" data-start="12.55" data-duration="1.35"><img src="assets/ic_cadar.png"></div>
+  <div id="badge" class="clip stk" style="top:150px;right:90px;width:300px" data-start="32.05" data-duration="2.6"><img src="assets/badge.png"></div>
+  <audio id="a_end" src="sfx/sub_boom.wav" data-start="38.15" data-duration="1.0" data-volume="0.4"></audio>
+  <audio id="a0" src="sfx/swoosh.wav" data-start="3.52" data-duration="1.1" data-volume="0.28"></audio>
+  <audio id="a1" src="sfx/ui_blip.wav" data-start="6.32" data-duration="1.1" data-volume="0.4"></audio>
+  <audio id="a2" src="sfx/ui_notif.wav" data-start="7.97" data-duration="1.1" data-volume="0.4"></audio>
+  <audio id="a3" src="sfx/ui_tap.wav" data-start="16.27" data-duration="1.1" data-volume="0.4"></audio>
+  <audio id="a4" src="sfx/sub_boom.wav" data-start="18.12" data-duration="1.1" data-volume="0.45"></audio>
+  <audio id="a5" src="sfx/glass_ting.wav" data-start="19.77" data-duration="1.1" data-volume="0.4"></audio>
+  <audio id="a6" src="sfx/ui_confirm.wav" data-start="21.37" data-duration="1.1" data-volume="0.4"></audio>
+  <audio id="a7" src="sfx/swoosh.wav" data-start="26.57" data-duration="1.1" data-volume="0.28"></audio>
+  <audio id="a8" src="sfx/sub_boom.wav" data-start="29.97" data-duration="1.1" data-volume="0.45"></audio>
+  <audio id="a9" src="sfx/ui_tap.wav" data-start="32.42" data-duration="1.1" data-volume="0.4"></audio>
+  <audio id="ai0" src="sfx/pop.wav" data-start="0.23" data-duration="1.0" data-volume="0.35"></audio>
+  <audio id="ai1" src="sfx/pop.wav" data-start="9.33" data-duration="1.0" data-volume="0.35"></audio>
+  <audio id="ai2" src="sfx/pop.wav" data-start="10.63" data-duration="1.0" data-volume="0.35"></audio>
+  <audio id="ai3" src="sfx/pop.wav" data-start="11.63" data-duration="1.0" data-volume="0.35"></audio>
+  <audio id="ai4" src="sfx/pop.wav" data-start="12.53" data-duration="1.0" data-volume="0.35"></audio>
+  <audio id="ai5" src="sfx/coin.wav" data-start="32.03" data-duration="1.0" data-volume="0.32"></audio>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.set("#cam",{scale:1},0);
+tl.fromTo("#cam",{scale:1.08},{scale:1.0,duration:1.2,ease:"power3.out"},0);
+tl.fromTo("#w0 .tx",{opacity:0,y:18,clipPath:"inset(0 100% 0 0)"},{opacity:1,y:0,clipPath:"inset(0 0% 0 0)",duration:0.42,ease:"expo.out"},3.55);
+tl.fromTo("#w0 .dot",{scale:0},{scale:1,duration:0.35,ease:"back.out(3)"},3.67);
+tl.to("#w0 .tx",{opacity:0,y:-8,duration:0.2,ease:"power2.in"},5.33);
+tl.to("#cam",{scale:1.06,duration:2.0,ease:"sine.inOut"},3.55);
+tl.fromTo("#w1 .tx",{opacity:0,y:18,clipPath:"inset(0 100% 0 0)"},{opacity:1,y:0,clipPath:"inset(0 0% 0 0)",duration:0.42,ease:"expo.out"},6.35);
+tl.fromTo("#w1 .dot",{scale:0},{scale:1,duration:0.35,ease:"back.out(3)"},6.47);
+tl.to("#w1 .tx",{opacity:0,y:-8,duration:0.2,ease:"power2.in"},7.63);
+tl.fromTo("#cam",{scale:1.09},{scale:1.02,duration:0.45,ease:"power3.out"},6.35);
+tl.fromTo("#w2 .tx",{opacity:0,y:18,clipPath:"inset(0 100% 0 0)"},{opacity:1,y:0,clipPath:"inset(0 0% 0 0)",duration:0.42,ease:"expo.out"},8.0);
+tl.fromTo("#w2 .dot",{scale:0},{scale:1,duration:0.35,ease:"back.out(3)"},8.12);
+tl.to("#w2 .tx",{opacity:0,y:-8,duration:0.2,ease:"power2.in"},13.68);
+tl.to("#cam",{scale:1.0,duration:5.9,ease:"sine.inOut"},8.0);
+tl.fromTo("#w3 .tx",{opacity:0,y:18,clipPath:"inset(0 100% 0 0)"},{opacity:1,y:0,clipPath:"inset(0 0% 0 0)",duration:0.42,ease:"expo.out"},16.3);
+tl.fromTo("#w3 .dot",{scale:0},{scale:1,duration:0.35,ease:"back.out(3)"},16.42);
+tl.to("#w3 .tx",{opacity:0,y:-8,duration:0.2,ease:"power2.in"},17.88);
+tl.to("#cam",{scale:1.06,duration:1.8,ease:"sine.inOut"},16.3);
+tl.fromTo("#w4 .tx",{opacity:0,y:18,clipPath:"inset(0 100% 0 0)"},{opacity:1,y:0,clipPath:"inset(0 0% 0 0)",duration:0.42,ease:"expo.out"},18.15);
+tl.fromTo("#w4 .dot",{scale:0},{scale:1,duration:0.35,ease:"back.out(3)"},18.27);
+tl.to("#w4 .tx",{opacity:0,y:-8,duration:0.2,ease:"power2.in"},19.53);
+tl.fromTo("#cam",{scale:1.09},{scale:1.02,duration:0.45,ease:"power3.out"},18.15);
+tl.fromTo("#w5 .tx",{opacity:0,y:18,clipPath:"inset(0 100% 0 0)"},{opacity:1,y:0,clipPath:"inset(0 0% 0 0)",duration:0.42,ease:"expo.out"},19.8);
+tl.fromTo("#w5 .dot",{scale:0},{scale:1,duration:0.35,ease:"back.out(3)"},19.92);
+tl.to("#w5 .tx",{opacity:0,y:-8,duration:0.2,ease:"power2.in"},20.63);
+tl.to("#cam",{scale:1.0,duration:1.05,ease:"sine.inOut"},19.8);
+tl.fromTo("#w6 .tx",{opacity:0,y:18,clipPath:"inset(0 100% 0 0)"},{opacity:1,y:0,clipPath:"inset(0 0% 0 0)",duration:0.42,ease:"expo.out"},21.4);
+tl.fromTo("#w6 .dot",{scale:0},{scale:1,duration:0.35,ease:"back.out(3)"},21.52);
+tl.to("#w6 .tx",{opacity:0,y:-8,duration:0.2,ease:"power2.in"},24.98);
+tl.to("#cam",{scale:1.06,duration:3.8,ease:"sine.inOut"},21.4);
+tl.fromTo("#w7 .tx",{opacity:0,y:18,clipPath:"inset(0 100% 0 0)"},{opacity:1,y:0,clipPath:"inset(0 0% 0 0)",duration:0.42,ease:"expo.out"},26.6);
+tl.fromTo("#w7 .dot",{scale:0},{scale:1,duration:0.35,ease:"back.out(3)"},26.72);
+tl.to("#w7 .tx",{opacity:0,y:-8,duration:0.2,ease:"power2.in"},29.58);
+tl.to("#cam",{scale:1.0,duration:3.2,ease:"sine.inOut"},26.6);
+tl.fromTo("#w8 .tx",{opacity:0,y:18,clipPath:"inset(0 100% 0 0)"},{opacity:1,y:0,clipPath:"inset(0 0% 0 0)",duration:0.42,ease:"expo.out"},30.0);
+tl.fromTo("#w8 .dot",{scale:0},{scale:1,duration:0.35,ease:"back.out(3)"},30.12);
+tl.to("#w8 .tx",{opacity:0,y:-8,duration:0.2,ease:"power2.in"},31.63);
+tl.fromTo("#cam",{scale:1.09},{scale:1.02,duration:0.45,ease:"power3.out"},30.0);
+tl.fromTo("#w9 .tx",{opacity:0,y:18,clipPath:"inset(0 100% 0 0)"},{opacity:1,y:0,clipPath:"inset(0 0% 0 0)",duration:0.42,ease:"expo.out"},32.45);
+tl.fromTo("#w9 .dot",{scale:0},{scale:1,duration:0.35,ease:"back.out(3)"},32.57);
+tl.to("#w9 .tx",{opacity:0,y:-8,duration:0.2,ease:"power2.in"},34.43);
+tl.to("#cam",{scale:1.06,duration:2.2,ease:"sine.inOut"},32.45);
+tl.fromTo("#logo",{opacity:0,scale:.5,y:-20,rotation:-6},{opacity:1,scale:1,y:0,rotation:0,duration:.5,ease:"back.out(2.2)"},0.25);
+tl.to("#logo",{y:-6,duration:0.92,ease:"sine.inOut",yoyo:true,repeat:1},0.75);
+tl.to("#logo",{opacity:0,scale:.85,duration:.22,ease:"power2.in"},2.66);
+tl.fromTo("#i_sofa",{opacity:0,scale:.5,y:-20,rotation:-6},{opacity:1,scale:1,y:0,rotation:0,duration:.5,ease:"back.out(2.2)"},9.35);
+tl.to("#i_sofa",{y:-6,duration:1.88,ease:"sine.inOut",yoyo:true,repeat:1},9.85);
+tl.to("#i_sofa",{opacity:0,scale:.85,duration:.22,ease:"power2.in"},13.66);
+tl.fromTo("#i_baju",{opacity:0,scale:.5,y:-20,rotation:-6},{opacity:1,scale:1,y:0,rotation:0,duration:.5,ease:"back.out(2.2)"},10.65);
+tl.to("#i_baju",{y:-6,duration:1.23,ease:"sine.inOut",yoyo:true,repeat:1},11.15);
+tl.to("#i_baju",{opacity:0,scale:.85,duration:.22,ease:"power2.in"},13.66);
+tl.fromTo("#i_tud",{opacity:0,scale:.5,y:-20,rotation:-6},{opacity:1,scale:1,y:0,rotation:0,duration:.5,ease:"back.out(2.2)"},11.65);
+tl.to("#i_tud",{y:-6,duration:0.72,ease:"sine.inOut",yoyo:true,repeat:1},12.15);
+tl.to("#i_tud",{opacity:0,scale:.85,duration:.22,ease:"power2.in"},13.66);
+tl.fromTo("#i_cad",{opacity:0,scale:.5,y:-20,rotation:-6},{opacity:1,scale:1,y:0,rotation:0,duration:.5,ease:"back.out(2.2)"},12.55);
+tl.to("#i_cad",{y:-6,duration:0.27,ease:"sine.inOut",yoyo:true,repeat:1},13.05);
+tl.to("#i_cad",{opacity:0,scale:.85,duration:.22,ease:"power2.in"},13.66);
+tl.fromTo("#badge",{opacity:0,scale:.5,y:-20,rotation:-6},{opacity:1,scale:1,y:0,rotation:0,duration:.5,ease:"back.out(2.2)"},32.05);
+tl.to("#badge",{y:-6,duration:0.9,ease:"sine.inOut",yoyo:true,repeat:1},32.55);
+tl.to("#badge",{opacity:0,scale:.85,duration:.22,ease:"power2.in"},34.41);
+// ending: audio only, no text - one punch on "ambil yang ini"
+tl.fromTo("#cam",{scale:1.0},{scale:1.08,duration:0.5,ease:"power3.out"},38.15);
+tl.set({},{},39.4);
+window.__timelines=window.__timelines||{};window.__timelines["root"]=tl;
+</script>
+</body></html>
