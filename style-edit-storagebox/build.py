@@ -91,8 +91,8 @@ html,body{{margin:0;background:#000;}}
 {chr(10).join("  "+x for x in ov)}
 {chr(10).join("  "+x for x in au)}
 </div>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/EasePack.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/EasePack.min.js"></script>
 <script>
 const tl=gsap.timeline({{paused:true}});
 tl.set("#cam",{{scale:1,x:0,rotation:0,filter:"blur(0px) contrast(1) saturate(1)"}},0);
