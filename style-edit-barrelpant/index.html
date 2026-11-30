@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Lexend Mega";src:url("assets/LexendMega.woff2") format("woff2");font-weight:100 900;}
+@font-face{font-family:"EmojiKR";src:url("assets/EmojiKR.ttf") format("truetype");}
+html,body{margin:0;background:#000;}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;}
+#cam{position:absolute;inset:0;transform-origin:50% 45%;}
+#cam video{width:100%;height:100%;object-fit:cover;display:block;}
+/* safe zone TikTok/Reels: atas 220px, kanan 140px, bawah 420px */
+.word{position:absolute;top:250px;left:170px;right:170px;text-align:center;z-index:5;}
+.word .tx{font-family:"Lexend Mega",sans-serif;font-weight:600;font-size:32px;line-height:1.3;letter-spacing:-0.03em;color:#fff;
+  text-shadow:0 2px 6px rgba(0,0,0,.45),0 0 2px rgba(0,0,0,.3);}
+.word .k{display:inline-block;opacity:0;}
+.emo{font-family:"EmojiKR";text-shadow:none;}
+.word .bar{display:block;height:3px;width:56px;margin:10px auto 0;background:#fff;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.35);transform:scaleX(0);}
+#title{position:absolute;top:240px;left:150px;right:150px;text-align:center;z-index:6;color:#fff;font-family:"Lexend Mega",sans-serif;font-weight:700;letter-spacing:-0.04em;text-shadow:0 2px 8px rgba(0,0,0,.45);}
+#title .l2{font-size:50px;line-height:1.15;}
+#title .k{display:inline-block;opacity:0;}
+</style></head>
+<body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="50.8" data-fps="30">
+  <div id="cam"><video id="footage" src="assets/footage.mp4" data-start="0" data-duration="50.8" data-has-audio="true" data-volume="1"></video></div>
+  <div id="title" class="clip" data-start="0" data-duration="3.5"><div class="l2"><span class="k">Stylo</span> <span class="k">Barrel</span> <span class="k">Pant</span></div></div>
+    <div id="w0" class="clip word" data-start="3.7" data-duration="5.1"><div class="tx"><span class="k">Korean</span> <span class="k">Boy</span> <span class="k">Aesthetic</span> <span class="k"><span class="emo">🇰🇷</span></span></div><i class="bar"></i></div>
+  <div id="w1" class="clip word" data-start="8.9" data-duration="5.1"><div class="tx"><span class="k">Loose</span> <span class="k">Fit,</span> <span class="k">Extra</span> <span class="k">Chill!</span></div><i class="bar"></i></div>
+  <div id="w2" class="clip word" data-start="14.1" data-duration="5.2"><div class="tx"><span class="k">Wide</span> <span class="k">Leg</span> <span class="k">Cutting!</span></div><i class="bar"></i></div>
+  <div id="w3" class="clip word" data-start="19.4" data-duration="5.1"><div class="tx"><span class="k">Lightweight</span> <span class="k">&</span> <span class="k">Comfy!</span></div><i class="bar"></i></div>
+  <div id="w4" class="clip word" data-start="24.6" data-duration="5.2"><div class="tx"><span class="k">Tak</span> <span class="k">Nampak</span> <span class="k">Sendat!</span></div><i class="bar"></i></div>
+  <div id="w5" class="clip word" data-start="29.9" data-duration="5.1"><div class="tx"><span class="k">Easy</span> <span class="k">Match</span> <span class="k">With</span> <span class="k">Anything!</span></div><i class="bar"></i></div>
+  <div id="w6" class="clip word" data-start="35.1" data-duration="5.1"><div class="tx"><span class="k">Simple</span> <span class="k">Fit,</span> <span class="k">Stylish</span> <span class="k">Look!</span></div><i class="bar"></i></div>
+  <div id="w7" class="clip word" data-start="40.3" data-duration="5.1"><div class="tx"><span class="k">Daily</span> <span class="k">OOTD</span> <span class="k">Approved!</span></div><i class="bar"></i></div>
+  <div id="w8" class="clip word" data-start="45.5" data-duration="5.25"><div class="tx"><span class="k">Banyak</span> <span class="k">Colour</span> <span class="k">Options!</span></div><i class="bar"></i></div>
+  <audio id="ai1" src="sfx/riser_shimmer.wav" data-start="0.05" data-duration="1.0" data-volume="0.3"></audio>
+  <audio id="ai2" src="sfx/sub_boom.wav" data-start="0.4" data-duration="1.0" data-volume="0.4"></audio>
+    <audio id="a0" src="sfx/ui_blip.wav" data-start="3.68" data-duration="1.1" data-volume="0.42"></audio>
+  <audio id="a1" src="sfx/ui_notif.wav" data-start="8.88" data-duration="1.1" data-volume="0.42"></audio>
+  <audio id="a2" src="sfx/swoosh.wav" data-start="14.08" data-duration="1.1" data-volume="0.3"></audio>
+  <audio id="a3" src="sfx/glass_ting.wav" data-start="19.38" data-duration="1.1" data-volume="0.35"></audio>
+  <audio id="a4" src="sfx/sub_boom.wav" data-start="24.58" data-duration="1.1" data-volume="0.45"></audio>
+  <audio id="a5" src="sfx/ui_tap.wav" data-start="29.88" data-duration="1.1" data-volume="0.45"></audio>
+  <audio id="a6" src="sfx/ui_confirm.wav" data-start="35.08" data-duration="1.1" data-volume="0.42"></audio>
+  <audio id="a7" src="sfx/riser_shimmer.wav" data-start="40.28" data-duration="1.1" data-volume="0.38"></audio>
+  <audio id="a8" src="sfx/coin.wav" data-start="45.48" data-duration="1.1" data-volume="0.35"></audio>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.set("#cam",{scale:1},0);
+tl.fromTo("#title .l2 .k",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.4,ease:"back.out(2.8)",stagger:.12},0.15);
+tl.to("#title .k",{opacity:0,y:-10,duration:.22,ease:"power2.in"},3.25);
+tl.fromTo("#w0 .k",{opacity:0,y:26,scale:.7},{opacity:1,y:0,scale:1,duration:0.34,ease:"back.out(2.2)",stagger:0.07},3.7);
+tl.fromTo("#w0 .bar",{scaleX:0},{scaleX:1,duration:0.4,ease:"expo.out"},3.82);
+tl.to("#w0 .tx,#w0 .bar",{opacity:0,y:-10,duration:0.2,ease:"power2.in"},8.58);
+tl.fromTo("#w1 .k",{opacity:0,y:26,scale:.7},{opacity:1,y:0,scale:1,duration:0.34,ease:"back.out(2.2)",stagger:0.07},8.9);
+tl.fromTo("#w1 .bar",{scaleX:0},{scaleX:1,duration:0.4,ease:"expo.out"},9.02);
+tl.to("#w1 .tx,#w1 .bar",{opacity:0,y:-10,duration:0.2,ease:"power2.in"},13.78);
+tl.fromTo("#w2 .k",{opacity:0,y:26,scale:.7},{opacity:1,y:0,scale:1,duration:0.34,ease:"back.out(2.2)",stagger:0.07},14.1);
+tl.fromTo("#w2 .bar",{scaleX:0},{scaleX:1,duration:0.4,ease:"expo.out"},14.22);
+tl.to("#w2 .tx,#w2 .bar",{opacity:0,y:-10,duration:0.2,ease:"power2.in"},19.08);
+tl.fromTo("#w3 .k",{opacity:0,y:26,scale:.7},{opacity:1,y:0,scale:1,duration:0.34,ease:"back.out(2.2)",stagger:0.07},19.4);
+tl.fromTo("#w3 .bar",{scaleX:0},{scaleX:1,duration:0.4,ease:"expo.out"},19.52);
+tl.to("#w3 .tx,#w3 .bar",{opacity:0,y:-10,duration:0.2,ease:"power2.in"},24.28);
+tl.fromTo("#w4 .k",{opacity:0,y:26,scale:.7},{opacity:1,y:0,scale:1,duration:0.34,ease:"back.out(2.2)",stagger:0.07},24.6);
+tl.fromTo("#w4 .bar",{scaleX:0},{scaleX:1,duration:0.4,ease:"expo.out"},24.72);
+tl.to("#w4 .tx,#w4 .bar",{opacity:0,y:-10,duration:0.2,ease:"power2.in"},29.58);
+tl.fromTo("#w5 .k",{opacity:0,y:26,scale:.7},{opacity:1,y:0,scale:1,duration:0.34,ease:"back.out(2.2)",stagger:0.07},29.9);
+tl.fromTo("#w5 .bar",{scaleX:0},{scaleX:1,duration:0.4,ease:"expo.out"},30.02);
+tl.to("#w5 .tx,#w5 .bar",{opacity:0,y:-10,duration:0.2,ease:"power2.in"},34.78);
+tl.fromTo("#w6 .k",{opacity:0,y:26,scale:.7},{opacity:1,y:0,scale:1,duration:0.34,ease:"back.out(2.2)",stagger:0.07},35.1);
+tl.fromTo("#w6 .bar",{scaleX:0},{scaleX:1,duration:0.4,ease:"expo.out"},35.22);
+tl.to("#w6 .tx,#w6 .bar",{opacity:0,y:-10,duration:0.2,ease:"power2.in"},39.98);
+tl.fromTo("#w7 .k",{opacity:0,y:26,scale:.7},{opacity:1,y:0,scale:1,duration:0.34,ease:"back.out(2.2)",stagger:0.07},40.3);
+tl.fromTo("#w7 .bar",{scaleX:0},{scaleX:1,duration:0.4,ease:"expo.out"},40.42);
+tl.to("#w7 .tx,#w7 .bar",{opacity:0,y:-10,duration:0.2,ease:"power2.in"},45.18);
+tl.fromTo("#w8 .k",{opacity:0,y:26,scale:.7},{opacity:1,y:0,scale:1,duration:0.34,ease:"back.out(2.2)",stagger:0.07},45.5);
+tl.fromTo("#w8 .bar",{scaleX:0},{scaleX:1,duration:0.4,ease:"expo.out"},45.62);
+tl.to("#w8 .tx,#w8 .bar",{opacity:0,y:-10,duration:0.2,ease:"power2.in"},50.53);
+tl.set({},{},50.8);
+window.__timelines=window.__timelines||{};window.__timelines["root"]=tl;
+</script>
+</body></html>
