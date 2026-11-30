@@ -1,17 +1,15 @@
-# Teks USP: [mula, tamat, "teks", sfx]  — footage penuh, tiada zoom (ikut style gummies)
-O=[
- [3.7,8.8,"Korean Boy Aesthetic <span class=\"emo\">🇰🇷</span>","ui_blip"],
- [8.9,14.0,"Loose Fit, Extra Chill!","ui_notif"],
- [14.1,19.3,"Wide Leg Cutting!","swoosh"],
- [19.4,24.5,"Lightweight & Comfy!","glass_ting"],
- [24.6,29.8,"Tak Nampak Sendat!","sub_boom"],
- [29.9,35.0,"Easy Match With Anything!","ui_tap"],
- [35.1,40.2,"Simple Fit, Stylish Look!","ui_confirm"],
- [40.3,45.4,"Daily OOTD Approved!","riser_shimmer"],
- [45.5,50.75,"Banyak Colour Options!","coin"],
-]
+import sys
+from cut import seg
+VER=int(sys.argv[1]) if len(sys.argv)>1 else 1
+import subprocess
+DUR=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','assets/footage.mp4']))//0.01/100
+USP=[("Korean Boy Aesthetic <span class=\"emo\">🇰🇷</span>","ui_blip"),("Loose Fit, Extra Chill!","ui_notif"),("Wide Leg Cutting!","swoosh"),
+ ("Lightweight & Comfy!","glass_ting"),("Tak Nampak Sendat!","sub_boom"),("Easy Match With Anything!","ui_tap"),
+ ("Simple Fit, Stylish Look!","ui_confirm"),("Daily OOTD Approved!","riser_shimmer"),("Banyak Colour Options!","coin")]
+# USP diagih sama rata selepas hook (3.6s) hingga hujung
+T0=3.6; step=(DUR-0.05-T0)/len(USP)
+O=[[round(T0+i*step,2),round(T0+(i+1)*step-0.1,2),t,sfx] for i,(t,sfx) in enumerate(USP)]
 VOL={"sub_boom":0.45,"swoosh":0.3,"riser_shimmer":0.38,"coin":0.35,"ui_tap":0.45,"glass_ting":0.35}
-DUR=50.8
 def words(t):
     t=t.replace('<span class="emo">','<span~class="emo">')
     return " ".join(f'<span class="k">{w.replace("~"," ")}</span>' for w in t.split(" "))
