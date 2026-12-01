@@ -1,4 +1,4 @@
-# Brooch — Transkrip & Storyboard (3 versi hook)
+# Brooch — Transkrip & Storyboard (4 versi hook)
 
 Sumber: satu footage (`copy_91B97359…mov`, 67s, 1080x1920). Setiap versi guna potongan footage yang sama tapi **susunan lain**, supaya momen paling kuat jadi pembuka.
 
@@ -49,9 +49,13 @@ Sumber: satu footage (`copy_91B97359…mov`, 67s, 1080x1920). Setiap versi guna 
 **K** → A → B → C → D → E → F → G → H → I
 - 0s claim mengejut: "Masuk mesin pun dia tak tanggal weh!" sambil tunjuk set brooch → baru terangkan kenapa.
 
+### V4 — "Tebal Tembus" (~57s)
+**E (mula dari "walaupun ni tebal…")** → D → A → B → C → F → G → H → I → K
+- 0s terus demo cucuk tudung tebal: "Walaupun ni tebal… senang gila. Nampak tak? Tembus!"
+
 ## 4. Gaya (ikut style brooch sekarang, tapi lebih lembut)
 - Font: Lexend Mega 600, putih, bayang nipis (hook 34px, kata kunci 30px) + garis kecil bawah.
-- **Motion slow**: zoom perlahan 1.00 ↔ 1.05 sepanjang setiap segmen (sine), setiap cut masuk dengan settle lembut 1.03 → 1.00 (1.2s). Tiada punch zoom.
+- **Motion slow**: zoom perlahan 1.00 ↔ 1.05 sepanjang setiap segmen (sine), arah berselang setiap cut. Tiada punch zoom.
 - Teks: fade + naik perlahan 0.7s (`power2.out`), keluar fade 0.45s.
 - **SFX lembut** (volume 0.12–0.2): soft chime untuk kata kunci, air-whoosh perlahan masa cut, bell lembut untuk hook. Tiada boom / coin / cork.
 - Audio cut: fade 30ms setiap sambungan supaya tiada bunyi "klik".
