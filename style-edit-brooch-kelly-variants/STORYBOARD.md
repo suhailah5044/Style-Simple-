@@ -1,6 +1,6 @@
 # Misty Kelly Brooch — Transkrip & Storyboard (4 versi hook)
 
-Sumber: satu footage (Google Drive, 57.4s, 1080x1920, 30fps). Selepas buang ayat berulang → **46.7s** setiap versi.
+Sumber: footage v2 (Google Drive, 57.9s, 1080x1920, 30fps) — take sama, tapi ayat "…rosakkan korang punya tudung" lengkap (footage pertama terpotong). Selepas buang ayat berulang → **46.8s** setiap versi.
 Setiap versi guna potongan yang sama, cuma **susunan lain** supaya momen paling kuat jadi pembuka.
 
 ## 1. Transkrip (dengan masa)
@@ -20,12 +20,12 @@ Setiap versi guna potongan yang sama, cuma **susunan lain** supaya momen paling 
 | G1 | 32.08–34.02 | "Pakai macam mana pun, mudah sangat nak cucuk." | full body |
 | G2 | 34.04–36.82 | "Dia punya jarum memang sangat-sangat tajam, senang gila nak cucuk." | **close-up jarum ke kamera** |
 | H | 36.86–39.30 | "Saya buat demo lagi sekali. Nampak tak?" | demo cucuk di bahu |
-| ~~—~~ | 39.68–42.90 | "Saya buat demo sekali, memang senang, sangat-sangat smooth tau." → **dibuang** (ulang H + J) | |
-| J | 42.94–45.04 | "Memang sangat-sangat smooth, dia tak akan rosakkan korang punya tudung." | demo |
-| K | 45.04–48.32 | "Kalau korang tengah cari brooch yang betul-betul tajam, yang tak rosakkan tudung…" | |
-| L | 48.36–53.26 | "…korang boleh grab yang ini — Misty Kelly brooch. Dia ada kecil, ada besar." | close-up |
-| M | 53.28–56.10 | "Ada juga jual yang set, nak jimat korang terus je beli set." | |
-| ~~—~~ | 56.48–56.90 | "recommend" → **dibuang** (ulang) | |
+| ~~—~~ | 39.60–42.70 | "Saya buat demo sekali, memang senang, sangat-sangat smooth tau." → **dibuang** (ulang H + J) | |
+| J | 42.70–45.48 | "Memang sangat-sangat smooth, dia tak akan rosakkan korang punya tudung." | demo |
+| K | 45.55–48.80 | "Kalau korang tengah cari brooch yang betul-betul tajam, yang tak rosakkan tudung…" | |
+| L | 48.88–53.78 | "…korang boleh grab yang ini — Misty Kelly brooch. Dia ada kecil, ada besar." | close-up |
+| M | 53.80–56.12 | "Ada juga jual yang set, nak jimat korang terus je beli set." | |
+| ~~—~~ | 56.96–57.40 | "recommend" → **dibuang** (ulang) | |
 
 ## 2. Teks overlay ikut segmen (teks prompt sebijik)
 
