@@ -4,6 +4,7 @@ from variants import SEG, VARIANTS
 
 SRC = sys.argv[1]
 FPS = 30
+V_BELL, V_CHIME, V_WHOOSH = 0.09, 0.07, 0.05   # SFX ringan (dulu 0.18/0.16/0.12)
 HOOK_END = 3.2  # hook 2 baris 0-3.2s
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "..", "style-edit-brooch", "assets", "LexendMega.woff2")
@@ -49,7 +50,8 @@ def html(bounds, dur, ev, HOOK):
         side = "R" if i % 2 == 0 else "L"   # berselang kanan/kiri, muka di tengah
         ov.append(f'<div id="w{i}" class="clip word {side}" data-start="{a}" data-duration="{round(b-a,2)}">'
                   f'<span class="tx">{t}</span><i class="bar"></i></div>')
-        au.append(f'<audio id="a{i}" src="sfx/soft_chime.wav" data-start="{max(0,a-0.05):.2f}" data-duration="1.9" data-volume="0.16"></audio>')
+        if i % 2 == 0:   # chime berselang sahaja, lebih ringan
+            au.append(f'<audio id="a{i}" src="sfx/soft_chime.wav" data-start="{max(0,a-0.05):.2f}" data-duration="1.9" data-volume="{V_CHIME}"></audio>')
         js.append(f'tl.fromTo("#w{i} .tx",{{opacity:0,y:16}},{{opacity:1,y:0,duration:0.7,ease:"power2.out"}},{a});')
         js.append(f'tl.fromTo("#w{i} .bar",{{scaleX:0}},{{scaleX:1,duration:0.8,ease:"power2.out"}},{a+0.15:.2f});')
         js.append(f'tl.to("#w{i} .tx,#w{i} .bar",{{opacity:0,y:-6,duration:0.45,ease:"power1.in"}},{b-0.45:.2f});')
@@ -58,7 +60,7 @@ def html(bounds, dur, ev, HOOK):
         z0, z1 = (1.0, 1.05) if i % 2 == 0 else (1.05, 1.0)
         js.append(f'tl.fromTo("#cam",{{scale:{z0}}},{{scale:{z1},duration:{round(e-s,3)},ease:"sine.inOut",immediateRender:false}},{s});')
         if i > 0 and not SEG[k][2]:
-            au.append(f'<audio id="c{i}" src="sfx/soft_whoosh.wav" data-start="{max(0,s-0.3):.2f}" data-duration="0.8" data-volume="0.12"></audio>')
+            au.append(f'<audio id="c{i}" src="sfx/soft_whoosh.wav" data-start="{max(0,s-0.3):.2f}" data-duration="0.8" data-volume="{V_WHOOSH}"></audio>')
     ovs = "\n  ".join(ov); aus = "\n  ".join(au); jss = "\n".join(js)
     return f'''<!doctype html>
 <html><head><meta charset="utf-8">
@@ -84,7 +86,7 @@ html,body{{margin:0;background:#000;}}
   <div id="cam"><video id="footage" src="assets/footage.mp4" data-start="0" data-duration="{dur}" data-has-audio="true" data-volume="1"></video></div>
   <div id="title" class="clip" data-start="0" data-duration="{HOOK_END}"><span id="t1">{HOOK[0]}</span><br><span id="t2">{HOOK[1]}</span></div>
   {ovs}
-  <audio id="a_bell" src="sfx/soft_bell.wav" data-start="0.1" data-duration="2.2" data-volume="0.18"></audio>
+  <audio id="a_bell" src="sfx/soft_bell.wav" data-start="0.1" data-duration="2.2" data-volume="{V_BELL}"></audio>
   {aus}
 </div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>

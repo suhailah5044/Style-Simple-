@@ -74,7 +74,7 @@ Hook tak digunakan semula dalam badan video versi yang sama.
 - Font Lexend Mega 600, putih, bayang nipis — hook 34px tengah atas (2 baris), kata kunci 30px + garis kecil, berselang kanan/kiri.
 - **Motion slow**: zoom hanyut 1.00 ↔ 1.05 setiap segmen (sine), arah berselang. Tiada punch zoom.
 - Teks: fade + naik 0.7s (`power2.out`), keluar fade 0.45s.
-- **SFX lembut**: `soft_bell` (hook, 0.18), `soft_chime` (kata kunci, 0.16), `soft_whoosh` (cut tanpa teks, 0.12).
+- **SFX ringan**: `soft_bell` (hook, 0.09), `soft_chime` (kata kunci berselang sahaja, 0.07), `soft_whoosh` (cut tanpa teks, 0.05). Diturunkan ~11 dB selepas feedback "heavy sangat".
 - Audio cut: fade 30–40ms di setiap sambungan.
 
 ## 5. Storyboard bergambar

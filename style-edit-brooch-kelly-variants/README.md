@@ -13,3 +13,6 @@ Gaya sama dengan `style-edit-brooch-variants/`. Transkrip & storyboard: `STORYBO
 1. Segmen, teks & hook: edit `variants.py`.
 2. `python3 sfx_soft.py` → `python3 build.py <footage.mov>` (potong footage + jana `index.html` setiap versi).
 3. `cd v1_sekali_cucuk && npx hyperframes render . -q delivery --video-frame-format png -o FINAL.mp4`
+4. Tukar SFX sahaja (tanpa render semula visual): `python3 remix_audio.py v1_sekali_cucuk <render.mp4> <out.mp4>`
+
+SFX ringan: bell 0.09, chime 0.07 (berselang), whoosh 0.05 — set di atas `build.py`.
