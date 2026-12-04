@@ -76,3 +76,11 @@ Hook tak digunakan semula dalam badan video versi yang sama.
 - Teks: fade + naik 0.7s (`power2.out`), keluar fade 0.45s.
 - **SFX lembut**: `soft_bell` (hook, 0.18), `soft_chime` (kata kunci, 0.16), `soft_whoosh` (cut tanpa teks, 0.12).
 - Audio cut: fade 30–40ms di setiap sambungan.
+
+## 5. Storyboard bergambar
+Frame diambil terus dari komposisi `index.html` setiap versi (font, teks & zoom sama macam video akhir).
+
+![V1](storyboard/V1_sekali_cucuk.jpg)
+![V2](storyboard/V2_jarum_tajam.jpg)
+![V3](storyboard/V3_tudung_mahal.jpg)
+![V4](storyboard/V4_tebal_masuk.jpg)
