@@ -2,23 +2,53 @@
 <html><head><meta charset="utf-8">
 <style>
 @font-face{font-family:"Fredoka";src:url("assets/Fredoka.woff2") format("woff2");font-weight:300 700;}
+@font-face{font-family:"YT";src:url("assets/yellowtail-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"MS";src:url("assets/montserrat-latin-800-normal.woff2") format("woff2");font-weight:800;}
 html,body{margin:0;background:#000;}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;}
 #cam{position:absolute;inset:0;transform-origin:50% 45%;}
-#cam video{width:100%;height:100%;object-fit:cover;display:block;}
+#cam video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.08) sepia(.12) brightness(1.02);}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:8;pointer-events:none;}
-.word{position:absolute;z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.word{position:absolute;z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;
+  text-shadow:0 2px 14px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.55);}
+.word > *{opacity:0;}
 .word.T{top:200px;left:0;right:0;}
 .word.TT{top:120px;left:0;right:0;}
-.word.TR{top:140px;right:70px;align-items:flex-end;}
-.word .main,.word .sub{font-family:"Fredoka",sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.04em;opacity:0;
-  text-shadow:0 2px 14px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.55);}
-.word .main{font-size:36px;font-weight:600;}
-.word .sub{font-size:25px;font-weight:500;letter-spacing:.06em;}
-.word .bar{display:block;width:48px;height:3px;border-radius:2px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.55);transform:scaleX(0);}
-.word.hook .main{font-size:46px;font-weight:700;} .word.hook .sub{font-size:28px;} .word.hook .bar{width:64px;}
-.word .wd{display:inline-block;opacity:0;}
-.cta{top:240px;} .cta .main{font-size:44px;font-weight:700;} .cta .bar{width:80px;}
+.word.TR{top:140px;right:70px;align-items:flex-end;text-align:right;}
+.word.TL{top:190px;left:70px;align-items:flex-start;text-align:left;}
+/* clean */
+.th-clean .main,.th-clean .sub{font-family:"Fredoka",sans-serif;text-transform:uppercase;letter-spacing:.04em;}
+.th-clean .main{font-size:36px;font-weight:600;} .th-clean .sub{font-size:25px;font-weight:500;letter-spacing:.06em;}
+.th-clean .bar{display:block;width:48px;height:3px;border-radius:2px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.55);transform:scaleX(0);opacity:1;}
+.th-clean.hook .main{font-size:46px;font-weight:700;} .th-clean.hook .sub{font-size:28px;}
+.th-clean.cta .main{font-size:44px;font-weight:700;}
+/* script */
+.th-script{gap:0;}
+.th-script .sc{font-family:"YT";font-size:64px;line-height:1;}
+.th-script .cp{font-family:"MS";font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:.02em;margin-top:-4px;}
+.th-script.hook .sc{font-size:84px;} .th-script.hook .cp{font-size:36px;}
+.th-script.cta .sc{font-size:96px;} .th-script.cta .cp{font-size:42px;}
+/* label */
+.th-label .lb{font-family:"MS";font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:.01em;}
+.th-label .ls{font-family:"Fredoka";font-weight:500;font-size:24px;text-transform:uppercase;letter-spacing:.08em;}
+.th-label em{font-style:normal;color:#ffd23f;}
+.th-label.hook .lb{font-size:44px;} .th-label.hook .ls{font-size:28px;}
+.th-label .wd{display:inline-block;opacity:0;}
+.th-label.cta .lb{font-size:50px;}
+/* list */
+.th-list .row{display:flex;align-items:center;gap:14px;opacity:1;}
+.th-list .row > *{opacity:0;}
+.th-list .no{font-family:"MS";font-weight:800;font-size:44px;color:#ffd23f;}
+.th-list .ln{display:block;width:34px;height:3px;background:#fff;transform-origin:0 50%;opacity:1;}
+.th-list.TR .ln{transform-origin:100% 50%;}
+.th-list .lt{font-family:"Fredoka";font-weight:600;font-size:34px;text-transform:uppercase;letter-spacing:.03em;}
+.th-list .lh{font-family:"MS";font-weight:800;font-size:42px;text-transform:uppercase;}
+.th-list .ls2{font-family:"Fredoka";font-weight:500;font-size:26px;text-transform:uppercase;letter-spacing:.06em;}
+.th-list.hook .lh{font-size:50px;} .th-list.cta .lh{font-size:52px;} .th-list.cta .ls2{font-size:34px;color:#ffd23f;}
+/* kinetic */
+.th-kin .kw{font-family:"MS";font-weight:800;font-size:58px;text-transform:uppercase;letter-spacing:-.01em;}
+.th-kin.hook .kw{font-size:72px;} .th-kin.cta .kw{font-size:110px;}
+.cta{top:240px;}
 .card{position:absolute;z-index:6;opacity:0;}
 .card img{display:block;width:100%;border-radius:20px;border:4px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.28);}
 </style></head>
@@ -26,26 +56,25 @@ html,body{margin:0;background:#000;}
 <div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="33.63" data-fps="30">
   <div id="cam"><video id="footage" src="assets/footage.mp4" data-start="0" data-duration="33.63" data-has-audio="true" data-volume="1"></video></div>
   <div id="flash"></div>
-  <div id="h0" class="clip word TT hook" data-start="0.10" data-duration="1.00"><span class="main">Barang Bersepah?</span><span class="sub">Ni Solution Dia</span><i class="bar"></i></div>
-  <div id="w0" class="clip word T " data-start="1.28" data-duration="2.55"><span class="main">Stock Stationery?</span><span class="sub">Simpan Dalam Box Ni!</span><i class="bar"></i></div>
-  <div id="w1" class="clip word T " data-start="3.93" data-duration="2.30"><span class="main">Sesuai Untuk Alat Tulis</span><i class="bar"></i></div>
-  <div id="w2" class="clip word TR " data-start="6.98" data-duration="2.05"><span class="main">Kemas &amp; Teratur</span><i class="bar"></i></div>
-  <div id="w3" class="clip word TR " data-start="9.13" data-duration="2.80"><span class="main">Multi-Compartment Design</span><span class="sub">Mudah Asingkan Barang</span><i class="bar"></i></div>
-  <div id="w4" class="clip word TT " data-start="12.03" data-duration="1.05"><span class="main">Transparent Lid</span><span class="sub">Senang Nampak Isi Dalam</span><i class="bar"></i></div>
-  <div id="w5" class="clip word T " data-start="13.23" data-duration="4.00"><span class="main">Satu Box,</span><span class="sub">Macam-Macam Boleh Simpan!</span><i class="bar"></i></div>
-  <div id="w6" class="clip word T " data-start="17.83" data-duration="1.40"><span class="main">Simpan Mainan &amp; Aksesori</span><i class="bar"></i></div>
-  <div id="w7" class="clip word T " data-start="21.28" data-duration="1.45"><span class="main">16L Storage Capacity</span><i class="bar"></i></div>
-  <div id="w8" class="clip word T " data-start="22.78" data-duration="1.25"><span class="main">Praktikal Untuk Rumah</span><i class="bar"></i></div>
-  <div id="w9" class="clip word TT " data-start="24.23" data-duration="3.10"><span class="main">Jimat Ruang Penyimpanan</span><i class="bar"></i></div>
-  <div id="w10" class="clip word TT " data-start="27.43" data-duration="1.85"><span class="main">Rumah Terus Nampak Kemas!</span><i class="bar"></i></div>
-  <div id="c_comp" class="clip card" style="top:560px;left:70px;width:230px;transform:rotate(-4deg)" data-start="14.43" data-duration="2.80"><img src="assets/card_comp.jpg"></div>
-  <div id="c_box" class="clip card" style="top:560px;left:70px;width:230px;transform:rotate(4deg)" data-start="21.33" data-duration="2.70"><img src="assets/card_box.jpg"></div>
-  <div id="cta" class="clip word T cta" data-start="29.43" data-duration="4.20"><span class="main">Grab Masa Promo!</span><i class="bar"></i></div>
+  <div id="h0" class="clip word TT th-script hook" data-start="0.10" data-duration="1.00"><span class="sc">Bersepah?</span><span class="cp">Ni Solution Dia</span></div>
+  <div id="w0" class="clip word TL th-script " data-start="1.28" data-duration="2.55"><span class="sc">Organize</span><span class="cp">Lover Wajib Tengok</span></div>
+  <div id="w1" class="clip word TL th-script " data-start="3.93" data-duration="2.30"><span class="sc">Alat Tulis</span><span class="cp">Stock Sampai Penuh</span></div>
+  <div id="w2" class="clip word TR th-script " data-start="6.98" data-duration="2.05"><span class="sc">Kemas</span><span class="cp">&amp; Teratur</span></div>
+  <div id="w3" class="clip word TR th-script " data-start="9.13" data-duration="2.80"><span class="sc">Banyak Petak</span><span class="cp">Mudah Asingkan</span></div>
+  <div id="w4" class="clip word TT th-script " data-start="12.03" data-duration="1.05"><span class="sc">Transparent</span><span class="cp">Nampak Isi Dalam</span></div>
+  <div id="w5" class="clip word TL th-script " data-start="13.23" data-duration="4.00"><span class="sc">Satu Box</span><span class="cp">Macam-Macam Muat</span></div>
+  <div id="w6" class="clip word TL th-script " data-start="17.83" data-duration="1.40"><span class="sc">Mainan</span><span class="cp">&amp; Aksesori Pun Boleh</span></div>
+  <div id="w7" class="clip word TL th-script " data-start="21.28" data-duration="1.45"><span class="sc">16 Liter</span><span class="cp">Muat Banyak</span></div>
+  <div id="w8" class="clip word TL th-script " data-start="22.78" data-duration="1.25"><span class="sc">Praktikal</span><span class="cp">Untuk Rumah</span></div>
+  <div id="w9" class="clip word TT th-script " data-start="24.23" data-duration="3.10"><span class="sc">Jimat Ruang</span><span class="cp">Tak Makan Tempat</span></div>
+  <div id="w10" class="clip word TT th-script " data-start="27.43" data-duration="1.85"><span class="sc">Rumah Kemas</span><span class="cp">Hati Pun Tenang</span></div>
+  <div id="cd0" class="clip card" style="top:560px;left:70px;width:230px;transform:rotate(5deg)" data-start="14.43" data-duration="2.80"><img src="assets/card_lid.jpg"></div>
+  <div id="cta" class="clip word T th-script cta" data-start="29.53" data-duration="4.10"><span class="sc">Grab</span><span class="cp">Masa Promo</span></div>
   <audio id="hs0" src="sfx/whoosh.wav" data-start="0.00" data-duration="1.1" data-volume="0.45"></audio>
-  <audio id="fx0" src="sfx/whoosh.wav" data-start="6.78" data-duration="1.0" data-volume="0.4"></audio>
-  <audio id="fx1" src="sfx/swoosh.wav" data-start="13.01" data-duration="1.0" data-volume="0.45"></audio>
-  <audio id="fx2" src="sfx/whoosh.wav" data-start="24.01" data-duration="1.0" data-volume="0.4"></audio>
-  <audio id="fx3" src="sfx/zap.wav" data-start="29.24" data-duration="1.0" data-volume="0.4"></audio>
+  <audio id="fx0" src="sfx/glass_ting.wav" data-start="6.78" data-duration="1.1" data-volume="0.4"></audio>
+  <audio id="fx1" src="sfx/swoosh.wav" data-start="13.01" data-duration="1.1" data-volume="0.4"></audio>
+  <audio id="fx2" src="sfx/glass_ting.wav" data-start="24.01" data-duration="1.1" data-volume="0.4"></audio>
+  <audio id="fx3" src="sfx/riser_shimmer.wav" data-start="29.24" data-duration="1.1" data-volume="0.38"></audio>
 </div>
 <script src="assets/gsap.min.js"></script>
 <script src="assets/EasePack.min.js"></script>
@@ -53,61 +82,53 @@ html,body{margin:0;background:#000;}
 const tl=gsap.timeline({paused:true});
 tl.set("#cam",{scale:1,x:0,rotation:0,filter:"blur(0px) contrast(1) saturate(1)"},0);
 tl.set("#flash",{opacity:0},0);
-tl.fromTo("#h0 .main",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power2.out"},0.10);
-tl.fromTo("#h0 .bar",{scaleX:0},{scaleX:1,duration:0.40,ease:"power2.out"},0.15);
-tl.fromTo("#h0 .sub",{opacity:0,y:8},{opacity:1,y:0,duration:0.35,ease:"power2.out"},0.30);
-tl.to("#h0 > *",{opacity:0,duration:0.2,ease:"power1.in"},0.90);
-tl.fromTo("#w0 .main",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power2.out"},1.28);
-tl.fromTo("#w0 .bar",{scaleX:0},{scaleX:1,duration:0.40,ease:"power2.out"},1.33);
-tl.fromTo("#w0 .sub",{opacity:0,y:8},{opacity:1,y:0,duration:0.35,ease:"power2.out"},1.48);
-tl.to("#w0 > *",{opacity:0,duration:0.2,ease:"power1.in"},3.63);
-tl.fromTo("#w1 .main",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power2.out"},3.93);
-tl.fromTo("#w1 .bar",{scaleX:0},{scaleX:1,duration:0.40,ease:"power2.out"},3.98);
-tl.to("#w1 > *",{opacity:0,duration:0.2,ease:"power1.in"},6.03);
-tl.fromTo("#w2 .main",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power2.out"},6.98);
-tl.fromTo("#w2 .bar",{scaleX:0},{scaleX:1,duration:0.40,ease:"power2.out"},7.03);
-tl.to("#w2 > *",{opacity:0,duration:0.2,ease:"power1.in"},8.83);
-tl.fromTo("#w3 .main",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power2.out"},9.13);
-tl.fromTo("#w3 .bar",{scaleX:0},{scaleX:1,duration:0.40,ease:"power2.out"},9.18);
-tl.fromTo("#w3 .sub",{opacity:0,y:8},{opacity:1,y:0,duration:0.35,ease:"power2.out"},9.33);
-tl.to("#w3 > *",{opacity:0,duration:0.2,ease:"power1.in"},11.73);
-tl.fromTo("#w4 .main",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power2.out"},12.03);
-tl.fromTo("#w4 .bar",{scaleX:0},{scaleX:1,duration:0.40,ease:"power2.out"},12.08);
-tl.fromTo("#w4 .sub",{opacity:0,y:8},{opacity:1,y:0,duration:0.35,ease:"power2.out"},12.23);
-tl.to("#w4 > *",{opacity:0,duration:0.2,ease:"power1.in"},12.88);
-tl.fromTo("#w5 .main",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power2.out"},13.23);
-tl.fromTo("#w5 .bar",{scaleX:0},{scaleX:1,duration:0.40,ease:"power2.out"},13.28);
-tl.fromTo("#w5 .sub",{opacity:0,y:8},{opacity:1,y:0,duration:0.35,ease:"power2.out"},13.43);
-tl.to("#w5 > *",{opacity:0,duration:0.2,ease:"power1.in"},17.03);
-tl.fromTo("#w6 .main",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power2.out"},17.83);
-tl.fromTo("#w6 .bar",{scaleX:0},{scaleX:1,duration:0.40,ease:"power2.out"},17.88);
-tl.to("#w6 > *",{opacity:0,duration:0.2,ease:"power1.in"},19.03);
-tl.fromTo("#w7 .main",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power2.out"},21.28);
-tl.fromTo("#w7 .bar",{scaleX:0},{scaleX:1,duration:0.40,ease:"power2.out"},21.33);
-tl.to("#w7 > *",{opacity:0,duration:0.2,ease:"power1.in"},22.53);
-tl.fromTo("#w8 .main",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power2.out"},22.78);
-tl.fromTo("#w8 .bar",{scaleX:0},{scaleX:1,duration:0.40,ease:"power2.out"},22.83);
-tl.to("#w8 > *",{opacity:0,duration:0.2,ease:"power1.in"},23.83);
-tl.fromTo("#w9 .main",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power2.out"},24.23);
-tl.fromTo("#w9 .bar",{scaleX:0},{scaleX:1,duration:0.40,ease:"power2.out"},24.28);
-tl.to("#w9 > *",{opacity:0,duration:0.2,ease:"power1.in"},27.13);
-tl.fromTo("#w10 .main",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power2.out"},27.43);
-tl.fromTo("#w10 .bar",{scaleX:0},{scaleX:1,duration:0.40,ease:"power2.out"},27.48);
-tl.to("#w10 > *",{opacity:0,duration:0.2,ease:"power1.in"},29.08);
-tl.fromTo("#c_comp",{opacity:0,scale:.92},{opacity:1,scale:1,duration:.4,ease:"power2.out"},14.43);
-tl.to("#c_comp",{opacity:0,duration:.2},17.03);
-tl.fromTo("#c_box",{opacity:0,scale:.92},{opacity:1,scale:1,duration:.4,ease:"power2.out"},21.33);
-tl.to("#c_box",{opacity:0,duration:.2},23.83);
-tl.fromTo("#cta .main",{opacity:0,scale:.85},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},29.53);
-tl.fromTo("#cta .bar",{scaleX:0},{scaleX:1,duration:.45,ease:"power2.out"},29.68);
+tl.fromTo("#h0 .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},0.10);
+tl.fromTo("#h0 .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},0.28);
+tl.to("#h0 > *",{opacity:0,duration:.2,ease:"power1.in"},0.90);
+tl.fromTo("#w0 .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},1.28);
+tl.fromTo("#w0 .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},1.46);
+tl.to("#w0 > *",{opacity:0,duration:.2,ease:"power1.in"},3.63);
+tl.fromTo("#w1 .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},3.93);
+tl.fromTo("#w1 .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},4.11);
+tl.to("#w1 > *",{opacity:0,duration:.2,ease:"power1.in"},6.03);
+tl.fromTo("#w2 .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},6.98);
+tl.fromTo("#w2 .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},7.16);
+tl.to("#w2 > *",{opacity:0,duration:.2,ease:"power1.in"},8.83);
+tl.fromTo("#w3 .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},9.13);
+tl.fromTo("#w3 .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},9.31);
+tl.to("#w3 > *",{opacity:0,duration:.2,ease:"power1.in"},11.73);
+tl.fromTo("#w4 .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},12.03);
+tl.fromTo("#w4 .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},12.21);
+tl.to("#w4 > *",{opacity:0,duration:.2,ease:"power1.in"},12.88);
+tl.fromTo("#w5 .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},13.23);
+tl.fromTo("#w5 .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},13.41);
+tl.to("#w5 > *",{opacity:0,duration:.2,ease:"power1.in"},17.03);
+tl.fromTo("#w6 .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},17.83);
+tl.fromTo("#w6 .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},18.01);
+tl.to("#w6 > *",{opacity:0,duration:.2,ease:"power1.in"},19.03);
+tl.fromTo("#w7 .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},21.28);
+tl.fromTo("#w7 .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},21.46);
+tl.to("#w7 > *",{opacity:0,duration:.2,ease:"power1.in"},22.53);
+tl.fromTo("#w8 .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},22.78);
+tl.fromTo("#w8 .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},22.96);
+tl.to("#w8 > *",{opacity:0,duration:.2,ease:"power1.in"},23.83);
+tl.fromTo("#w9 .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},24.23);
+tl.fromTo("#w9 .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},24.41);
+tl.to("#w9 > *",{opacity:0,duration:.2,ease:"power1.in"},27.13);
+tl.fromTo("#w10 .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},27.43);
+tl.fromTo("#w10 .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},27.61);
+tl.to("#w10 > *",{opacity:0,duration:.2,ease:"power1.in"},29.08);
+tl.fromTo("#cd0",{opacity:0,scale:.92},{opacity:1,scale:1,duration:.4,ease:"power2.out"},14.43);
+tl.to("#cd0",{opacity:0,duration:.2},17.03);
+tl.fromTo("#cta .sc",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"power2.out"},29.53);
+tl.fromTo("#cta .cp",{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:"power2.out"},29.71);
 tl.fromTo("#cam",{rotation:-14,scale:1.3,filter:"blur(8px)"},{rotation:0,scale:1,filter:"blur(0px)",duration:.55,ease:"power3.out",immediateRender:false},0.00);
 tl.fromTo("#cam",{scale:1.3,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.45,ease:"power3.out",immediateRender:false},1.10);
-tl.fromTo("#cam",{scale:1.3,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.45,ease:"power3.out",immediateRender:false},6.90);
-tl.fromTo("#cam",{x:-150,filter:"blur(14px)",scale:1.32},{x:0,filter:"blur(0px)",scale:1,duration:.4,ease:"power3.out",immediateRender:false},13.13);
+tl.fromTo("#cam",{rotation:-14,scale:1.3,filter:"blur(8px)"},{rotation:0,scale:1,filter:"blur(0px)",duration:.55,ease:"power3.out",immediateRender:false},6.90);
+tl.fromTo("#cam",{scale:1.3,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.45,ease:"power3.out",immediateRender:false},13.13);
 tl.fromTo("#cam",{rotation:-14,scale:1.3,filter:"blur(8px)"},{rotation:0,scale:1,filter:"blur(0px)",duration:.55,ease:"power3.out",immediateRender:false},24.13);
-tl.fromTo("#flash",{opacity:.85},{opacity:0,duration:.12,immediateRender:false},29.36);
-tl.fromTo("#flash",{opacity:.6},{opacity:0,duration:.1,immediateRender:false},29.50);
-tl.fromTo("#cam",{x:-16,scale:1.06,filter:"contrast(1.4) saturate(1.6)"},{x:0,scale:1,filter:"contrast(1) saturate(1)",duration:.35,ease:"rough({strength:2,points:8,taper:\"out\",randomize:false})",immediateRender:false},29.36);
+tl.fromTo("#flash",{opacity:.9},{opacity:0,duration:.35,ease:"power2.out",immediateRender:false},29.36);
+tl.fromTo("#cam",{scale:1.1},{scale:1,duration:.5,ease:"power3.out",immediateRender:false},29.36);
 tl.set({},{},33.63);
 window.__timelines=window.__timelines||{};window.__timelines["root"]=tl;
 </script>
