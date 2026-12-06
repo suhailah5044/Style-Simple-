@@ -39,3 +39,10 @@ Footage (`assets/footage.mp4`) tak di-commit — tukar dari .mov asal:
 `python3 sfx_soft.py && python3 build.py v1 && npx hyperframes render . -q delivery --video-frame-format png -o FINAL.mp4`
 
 Lesen font: Lexend Mega & Noto Color Emoji — SIL OFL.
+
+## Cover (gaya kotak lutsinar) — `cover/`
+Satu cover 1080x1920 untuk setiap video (`cover/Cadar_vN_COVER.png`). Gambar belakang ialah frame sebenar dari footage (tiada filter),
+frame lain untuk setiap versi: V1 1.2s · V2 46.5s · V3 12.6s · V4 38.8s · V5 24.0s · V6 18.5s.
+Kotak frosted putih separuh telus (blur 14px, border putih, bucu bulat 30px), label kecil + hook Lexend Mega ungu gelap,
+diletak di ruang kosong (dinding/langsir/headboard) supaya tak tutup muka & produk.
+Jana semula: `pip install playwright && python3 cover/make_covers.py`
