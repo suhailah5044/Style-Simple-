@@ -1,4 +1,5 @@
-# 5 variants of the Storage Box 16L edit — each has its own hook AND its own look for the whole video:
+# 5 variants of the Storage Box 16L edit (each opens with a different strong voice line + its shot)
+# — each has its own hook AND its own look for the whole video:
 # text theme, copy, transition set, SFX set, colour grade, cards and CTA wording.
 # Usage: python3 build_hooks.py /path/to/raw.mov [variant ...]
 import os, shutil, subprocess, sys
@@ -26,9 +27,9 @@ THEMES = {  # shot -> position class
 }
 
 V = {
- "h1_zoom": dict(theme="clean", grade="none", pre=[(6.0,7.3)],
-    hook=[[0.05,1.3,("16 Liter.","Semua Muat!"),"TT"]],
-    hfx=[[0,"zoom"],[1.3,"whip"]], hsfx=[[0,"sub_boom",0.5]],
+ "h1_zoom": dict(theme="clean", grade="none", pre=[(18.25,20.87)], pre_audio=(18.25,20.87),
+    hook=[[0.05,2.62,("16 Liter.","Semua Muat!"),"T"]],
+    hfx=[[0,"zoom"],[2.62,"whip"]], hsfx=[[0,"sub_boom",0.5]],
     copy=[("Siapa Suka Organize,","Wajib Tengok!"),("Sesuai Untuk Alat Tulis",""),("Kemas &amp; Teratur",""),
           ("Multi-Compartment Design","Mudah Asingkan Barang"),("Transparent Lid","Senang Nampak Isi Dalam"),
           ("Satu Box,","Macam-Macam Boleh Simpan!"),("Simpan Mainan &amp; Aksesori",""),("16L Storage Capacity",""),
@@ -36,9 +37,9 @@ V = {
     cards=[("card_comp.jpg",13.4,16.2,-4),("card_box.jpg",20.3,23.0,4)],
     fx=[("zoom","whoosh",.4),("whip","swoosh",.45),("spin","whoosh",.4),("zap","zap",.4)],
     cta=("Grab Masa Promo!","")),
- "h2_spin": dict(theme="script", grade="warm", pre=[(11.0,12.1)],
-    hook=[[0.1,1.1,("Bersepah?","Ni Solution Dia"),"TT"]],
-    hfx=[[0,"spin"],[1.1,"zoom"]], hsfx=[[0,"whoosh",0.45]],
+ "h2_spin": dict(theme="script", grade="warm", pre=[(8.06,10.9)], pre_audio=(8.06,10.9),
+    hook=[[0.1,2.84,("Senang Cari","Sangat-Sangat Mudah"),"TR"]],
+    hfx=[[0,"spin"],[2.84,"zoom"]], hsfx=[[0,"whoosh",0.45]],
     copy=[("Organize","Lover Wajib Tengok"),("Alat Tulis","Stock Sampai Penuh"),("Kemas","&amp; Teratur"),
           ("Banyak Petak","Mudah Asingkan"),("Transparent","Nampak Isi Dalam"),("Satu Box","Macam-Macam Muat"),
           ("Mainan","&amp; Aksesori Pun Boleh"),("16 Liter","Muat Banyak"),("Praktikal","Untuk Rumah"),
@@ -46,27 +47,27 @@ V = {
     cards=[("card_lid.jpg",13.4,16.2,5)],
     fx=[("spin","glass_ting",.4),("zoom","swoosh",.4),("spin","glass_ting",.4),("flash","riser_shimmer",.38)],
     cta=("Grab","Masa Promo")),
- "h3_soalan": dict(theme="label", grade="cool", pre=[],
-    words=dict(t0=0.05,t1=3.35,w=[[0.1,"Korang"],[0.5,"Suka"],[0.9,"Stock"],[1.55,"<em>Stationery?</em>"]],sub=[2.3,"Wajib Ada Box Ni"]),
-    hfx=[[0,"push"],[3.43,"zap"]], hsfx=[[3.43,"zap",0.4]],
-    copy=[None,("<em>Sesuai</em> Untuk Alat Tulis",""),("<em>Kemas</em> &amp; Teratur",""),("<em>Multi</em>-Compartment",""),
+ "h3_soalan": dict(theme="label", grade="cool", pre=[(29.15,32.4)], pre_audio=(29.15,32.4),
+    words=dict(t0=0.02,t1=3.25,w=[[0.05,"Harga"],[0.85,"Mesra"],[1.15,"<em>Pocket</em>"]],sub=[1.65,"Yang Penting Berbaloi"]),
+    hfx=[[0,"push"],[3.25,"zap"]], hsfx=[[0,"coin",0.4]],
+    copy=[("Suka Stock <em>Stationery</em>?",""),("<em>Sesuai</em> Untuk Alat Tulis",""),("<em>Kemas</em> &amp; Teratur",""),("<em>Multi</em>-Compartment",""),
           ("Lid <em>Transparent</em>",""),("Satu Box <em>Macam-Macam</em> Muat",""),("Simpan <em>Mainan</em> Juga",""),
           ("<em>16L</em> Capacity",""),("<em>Praktikal</em> Untuk Rumah",""),("<em>Jimat</em> Ruang",""),("Rumah <em>Terus</em> Kemas","")],
-    shift1=3.55, cards=[],
+    cards=[],
     fx=[("whip","ui_blip",.45),("zap","zap",.4),("whip","swoosh",.45),("zap","zap",.4)],
     cta=("<em>Grab</em> Sekarang!","")),
- "h4_result": dict(theme="list", grade="vivid", pre=[(30.3,32.0)],
-    hook=[[0.05,1.7,("Viral Kat TikTok!","Box 16L Serba Guna"),"T"]],
-    hfx=[[0,"zap"],[1.7,"whip"]], hsfx=[[0,"zap",0.4]],
+ "h4_result": dict(theme="list", grade="vivid", pre=[(24.55,26.38)], pre_audio=(24.55,26.38),
+    hook=[[0.05,1.83,("Tak Besar, Tak Kecil","Saiz Ngam!"),"TT"]],
+    hfx=[[0,"zap"],[1.83,"whip"]], hsfx=[[0,"zap",0.4]],
     copy=[("10 Sebab","Kena Ada Box Ni"),("01","Sesuai Alat Tulis"),("02","Kemas &amp; Teratur"),("03","Banyak Petak"),
           ("04","Penutup Lutsinar"),("05","Macam-Macam Boleh Simpan"),("06","Mainan &amp; Aksesori"),("07","Muat 16 Liter"),
           ("08","Praktikal"),("09","Jimat Ruang"),("10","Rumah Terus Kemas")],
     cards=[("card_box.jpg",20.3,23.0,-3)],
     fx=[("whip","ui_notif",.45),("whip","swoosh",.45),("zoom","ui_confirm",.45),("zap","coin",.35)],
     cta=("Jom Grab","Masa Promo!")),
- "h5_montaj": dict(theme="kinetic", grade="punchy", pre=[(6.2,6.7),(11.3,11.8),(24.3,24.8),(30.9,31.4)],
-    hook=[[0.0,0.5,("Susun.",""),"TT"],[0.5,1.0,("Simpan.",""),"TT"],[1.0,1.5,("Nampak.",""),"TT"],[1.5,2.0,("Kemas!",""),"T"]],
-    hfx=[[0,"zoom"],[0.5,"blink"],[1.0,"blink"],[1.5,"blink"],[2.0,"whip"]], hsfx=[[0.0,"riser_shimmer",0.35],[1.5,"sub_boom",0.4]],
+ "h5_montaj": dict(theme="kinetic", grade="punchy", pre=[(6.2,6.8025),(11.3,11.9025),(24.3,24.9025),(30.9,31.5025)], pre_audio=(26.71,29.12),
+    hook=[[0.0,0.6,("Susun.",""),"TT"],[0.6,1.2,("Simpan.",""),"TT"],[1.2,1.81,("Nampak.",""),"TT"],[1.81,2.41,("Kemas!",""),"T"]],
+    hfx=[[0,"zoom"],[0.6,"blink"],[1.2,"blink"],[1.81,"blink"],[2.41,"whip"]], hsfx=[[0.0,"riser_shimmer",0.3],[1.81,"sub_boom",0.4]],
     copy=[("Organize?",""),("Alat Tulis",""),("Kemas.",""),("Banyak Petak",""),("Nampak Isi",""),("Semua Muat",""),
           ("Mainan Pun",""),("16 Liter",""),("Praktikal",""),("Jimat Ruang",""),("Kemas Terus!","")],
     cards=[],
@@ -188,7 +189,10 @@ def build(vid, cfg):
             fc.append(f"[0:v]trim={x}:{y},setpts=PTS-STARTPTS[p{k}]"); parts.append(f"[p{k}]")
         fc.append(f"[0:v]trim=start={TRIM},setpts=PTS-STARTPTS[m]"); parts.append("[m]")
         fc.append(f"{''.join(parts)}concat=n={len(parts)}:v=1:a=0[v]")
-        fc.append(f"[0:a]atrim=start={TRIM},asetpts=PTS-STARTPTS,adelay=delays={int(OFF*1000)}:all=1[a]")
+        pa, pb = cfg["pre_audio"]; d = pb - pa
+        fc.append(f"[0:a]atrim={pa}:{pb},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={d-0.04:.3f}:d=0.04[ha]")
+        fc.append(f"[0:a]atrim=start={TRIM},asetpts=PTS-STARTPTS,afade=t=in:d=0.02[ma]")
+        fc.append("[ha][ma]concat=n=2:v=0:a=1[a]")
         subprocess.run(["ffmpeg","-v","error","-y","-i",RAW,"-filter_complex",";".join(fc),"-map","[v]","-map","[a]",
             "-c:v","libx264","-crf","18","-preset","fast","-pix_fmt","yuv420p","-r","30","-c:a","aac","-b:a","192k","-movflags","+faststart",fp],check=True)
     print(vid, th, "OFF", OFF, "DUR", DUR)
