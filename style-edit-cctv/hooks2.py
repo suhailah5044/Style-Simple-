@@ -129,7 +129,7 @@ def h5(d):  # E: scene meja, teks besar slam, condong, outline pink
 #big .a{font-size:62px;} #big .b{font-size:70px;margin-top:8px;}
 #big .s{display:inline-block;margin-top:22px;background:#111;color:#fff;font-weight:700;font-size:28px;padding:10px 24px;border-radius:10px;opacity:0;}
 '''
-    body=vid(dur)+f'\n  <div id="big" class="clip f" data-start="0" data-duration="{dur}"><span class="a" id="ba">SECURITY RUMAH</span><span class="b" id="bb">LAGI SENANG! 🏠</span><span class="s" id="bs">CCTV kecil, function padu</span></div>'
+    body=vid(dur)+f'\n  <div id="big" class="clip f" data-start="0" data-duration="{dur}"><span class="a" id="ba">RUMAH SELAMAT,</span><span class="b" id="bb">HATI TENANG! 🏠</span><span class="s" id="bs">CCTV kecil, function padu</span></div>'
     js='''tl.fromTo("#cam",{scale:1.2},{scale:1.04,duration:.6,ease:"power4.out"},0);
 tl.to("#cam",{scale:1.0,duration:3.3,ease:"sine.inOut"},0.6);
 tl.fromTo("#ba",{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.28,ease:"power4.in"},0.02);
