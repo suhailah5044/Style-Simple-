@@ -12,13 +12,6 @@ Cover: `COVER_1.jpg` … `COVER_5.jpg` (1080x1920, frame asal tanpa teks).
 
 Cover lama tanpa muka disimpan dalam `old/` (COVER_PRODUK_PHONE, COVER_PRODUK_MEJA).
 
--------|-------|-------|
-| CCTV_H1 | COVER_1 | Phone tunjuk live view anak + CCTV |
-| CCTV_H2 | COVER_2 | Pegang iPad live view |
-| CCTV_H3 | COVER_3 | Close-up pegang CCTV, muka teruja |
-| CCTV_H4 | COVER_4 | Product shot CCTV atas meja |
-| CCTV_H5 | COVER_5 | Pegang CCTV + kotak, senyum |
-
 ---
 
 ## Caption 1 — H1 (Murah tapi worth it)
