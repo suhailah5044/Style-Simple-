@@ -29,10 +29,11 @@ V={
  "V7": ((6.15,10.85),"Batu-batu dia","cantik sangat!",("L",150,1600),("glass_ting","riser_shimmer"),"pop"),
  "V8": ((63.00,66.40),"Harga murah,","kita memang love!",("R",130,1350),("ui_tap","ui_notif"),"rise"),
  "V9": ((45.20,48.80),"Pakai hari-hari,","tak luntur warna!",("L",150,1420),("swoosh","ui_confirm"),"pop"),
- "V10":((37.85,41.12),"Tak mudah rosak,","elok sampai sekarang!",("R",130,1500),("sub_boom","glass_ting"),"slide"),
+ "V10":((37.85,41.12),"Tak mudah rosak!","elok sampai kini!",("R",110,1640),("sub_boom","glass_ting"),"slide"),
  "V11":((17.40,21.00),"Ini design","paling terbaru!",("L",150,560),("ui_notif","riser_shimmer"),"rise"),
  "V12":((56.75,59.40),"Grab cepat","sebelum habis!",("R",130,1480),("coin","sub_boom"),"pop"),
 }
+HEND={"V6":2.7,"V11":2.8}
 VOL={"sub_boom":0.5,"swoosh":0.3,"riser_shimmer":0.4,"coin":0.35,"ui_tap":0.45}
 
 def plan(k):
@@ -65,7 +66,7 @@ def plan(k):
 
 def html(k,dur,O,cuts):
     (a,b),h1,h2,hp,isfx,anim=V[k]
-    ilen=b-a; hend=round(min(3.4,ilen-0.15),2)
+    ilen=b-a; hend=round(min(3.4,ilen-0.15,HEND.get(k,9)),2)
     css=lambda p:f"top:{p[2]}px;{'left' if p[0]=='L' else 'right'}:{p[1]}px;"
     ov=[];au=[];js=[]
     for i,(s,e,t,p,sfx,z) in enumerate(O):
