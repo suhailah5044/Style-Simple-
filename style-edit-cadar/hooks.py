@@ -1,4 +1,5 @@
-# Versi "hook paling kuat di depan": footage sama, disusun semula (V3-V6).
+# Versi "hook paling kuat di depan": footage sama, disusun semula (V1-V6).
+# Setiap video: hook lain, scene kedua lain, susunan badan lain, motion intro lain.
 # python3 hooks.py cut v3   -> assets/footage_v3.mp4 (potong + sambung, fade audio 20ms)
 # build.py v3 guna plan() dari sini.
 import subprocess, sys
@@ -18,39 +19,56 @@ TXT = {
  11: ("Easy Care,<br>Tahan Lama", "L:470"),
  12: ("Bilik Terus<br>Nampak Classy!", "C:410"),
 }
-INNER_CUTS = [6.90, 10.93, 25.10, 27.93, 45.13]  # cut asal di dalam segmen
+# Senarai overlay pilihan (V2)
+TXT2 = {
+ 10: ("360° Elastic Fit", "L:600"),
+ 4: ("Long Lasting<br>Colour", "L:560"),
+ 2: ("Soft &amp; Cooling<br>Fabric", "L:380"),
+ 3: ("Floral Design \U0001F33C", "L:380"),
+ 6: ("No Loose<br>Corners!", "R:300"),
+ 7: ("Easy Wash &amp; Care", "L:430"),
+ 12: ("Sweet Dreams,<br>Comfy Nights \u2728", "C:410"),
+}
+INNER_CUTS = [6.90, 9.43, 10.93, 14.23, 23.23, 25.10, 27.93, 30.13, 37.60, 41.57, 45.13]  # semua cut asal footage
 
-# Segmen 8 (test fit) & 9 (seriously cantik) dibuang supaya lebih padat.
+# Segmen 8 (test fit) & 9 (seriously cantik) dibuang dalam V2-V6 supaya lebih padat.
+# Segmen: 1 tak menyesal beli kat TikTok · 2 pasang terus kemas · 3 mall tak dapat semurah ini · 4 basuh warna tak pudar
+# 5 jahitan kemas · 6 set 3 helai · 7 macam-macam corak · 10 getah keliling fit · 11 murah berkualiti · 12 pilihan corak/size · 13 harga murah
 VAR = {
- # hook (2 baris), top px, susunan segmen
- "v3": (("Beli kat mall pun", "tak dapat harga ni!"), 420, [3, 1, 2, 4, 5, 6, 7, 10, 11, 12, 13]),
- "v4": (("Pasang je, terus", "fit &amp; kemas!"), 420, [10, 1, 2, 3, 4, 5, 6, 7, 11, 12, 13]),
- "v5": (("1 set dapat", "3 helai terus!"), 280, [6, 7, 1, 2, 3, 4, 5, 10, 11, 12, 13]),
- "v6": (("Dah basuh,", "warna tak luntur!"), 420, [4, 1, 2, 3, 5, 6, 7, 10, 11, 12, 13]),
+ # hook (2 baris), top px, susunan segmen, motion intro
+ "v1": (("Serius tak menyesal", "beli cadar ni!"), 420, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "settle"),
+ "v2": (("Cari cadar murah", "tapi berkualiti?"), 420, [11, 10, 4, 2, 5, 6, 7, 3, 1, 12, 13], "driftL"),
+ "v3": (("Beli kat mall pun", "tak dapat harga ni!"), 420, [3, 1, 5, 4, 10, 6, 7, 2, 11, 12, 13], "rise"),
+ "v4": (("Pasang je, terus", "fit &amp; kemas!"), 420, [10, 6, 7, 2, 3, 4, 5, 1, 11, 12, 13], "driftR"),
+ "v5": (("1 set dapat", "3 helai terus!"), 280, [6, 7, 2, 10, 4, 5, 3, 1, 11, 12, 13], "settle"),
+ "v6": (("Dah basuh,", "warna tak luntur!"), 420, [4, 5, 2, 3, 10, 6, 7, 1, 11, 12, 13], "rise"),
 }
 
 def seg(k): return B[k - 1], B[k]
 
 def plan(v):
-    hook, htop, order = VAR[v]
+    hook, htop, order, intro = VAR[v]
+    T = TXT2 if v == "v2" else TXT
+    if v == "v1":  # susunan asal: segmen 7 rehat, teks Machine Wash pada segmen 8
+        T = dict(TXT); T.pop(7); T[8] = TXT[7]
     t = 0.0; O = []; cuts = []; prev = None; sfx = ["soft_chime", "soft_tap"]
     for n, k in enumerate(order):
         a, b = seg(k); d = b - a
-        if prev is not None and seg(prev)[1] != a:
+        if prev is not None and (seg(prev)[1] != a or any(abs(c - a) < 0.1 for c in INNER_CUTS)):
             cuts.append(round(t, 2))  # sambungan baru = tukar scene
         cuts += [round(t + c - a, 2) for c in INNER_CUTS if a + 0.15 < c < b - 0.15]
-        if n > 0 and k in TXT:
+        if n > 0 and k in T:
             end = t + d
             if k == 12 and n + 1 < len(order) and order[n + 1] == 13:
                 end += B[13] - B[12]
             s = "soft_sparkle" if k == 12 else sfx[len(O) % 2]
-            O.append([round(t + 0.15, 2), round(end - 0.1, 2), TXT[k][0], TXT[k][1], s])
+            O.append([round(t + 0.15, 2), round(end - 0.1, 2), T[k][0], T[k][1], s])
         t += d; prev = k
     hend = 3.0
     if v == "v5":  # close-up bucu (cut 1.87s) penuh dengan produk: hook hanya dalam shot katil penuh
         hend = 1.6
         O.insert(0, [2.02, round(B[6] - B[5] - 0.1, 2), TXT[6][0], "R:220", "soft_tap"])
-    return round(t, 2), hook, htop, O, cuts, hend
+    return round(t, 2), hook, htop, O, cuts, hend, intro
 
 def cut(v):
     order = VAR[v][2]; f = []; parts = []

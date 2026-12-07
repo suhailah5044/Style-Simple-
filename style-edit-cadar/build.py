@@ -1,5 +1,5 @@
 # Gaya Misty Brooch (versi lembut) untuk Cadar Floral.
-# Guna: python3 build.py v1|v2|v3|v4|v5|v6  -> tulis index.html (v3-v6: lihat hooks.py)
+# Guna: python3 build.py v1|v2|v3|v4|v5|v6  -> tulis index.html (susunan & hook: lihat hooks.py)
 import sys
 V = sys.argv[1] if len(sys.argv) > 1 else "v1"
 DUR = 50.73
@@ -43,9 +43,10 @@ MOT = {
  "driftR": "{scale:1.04,x:-20,y:0}",
 }
 SRC, HTOP, HEND = "assets/footage.mp4", 420, 3.0
-if V not in ("v1", "v2"):
+INTRO = "settle"
+if True:  # semua versi (V1-V6) guna susunan hook dari hooks.py
     import hooks
-    DUR, HOOK, HTOP, O, CUTS, HEND = hooks.plan(V)
+    DUR, HOOK, HTOP, O, CUTS, HEND, INTRO = hooks.plan(V)
     SRC = f"assets/footage_{V}.mp4"
 ORDER = ["settle", "driftL", "rise", "driftR"]
 VOL = {"soft_chime": 0.18, "soft_tap": 0.2, "soft_sparkle": 0.16}
@@ -99,7 +100,7 @@ html,body{{margin:0;background:#000;}}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script>
 const tl=gsap.timeline({{paused:true}});
-tl.fromTo("#cam",{{scale:1.06,x:0,y:0}},{{scale:1,x:0,y:0,duration:1.6,ease:"power2.out"}},0);
+tl.fromTo("#cam",{MOT[INTRO].replace("1.045","1.06").replace("1.04,","1.05,")},{{scale:1,x:0,y:0,duration:1.6,ease:"power2.out"}},0);
 tl.fromTo("#t1",{{opacity:0,y:14}},{{opacity:1,y:0,duration:0.8,ease:"power2.out"}},0.2);
 tl.fromTo("#t2",{{opacity:0,y:14}},{{opacity:1,y:0,duration:0.8,ease:"power2.out"}},{0.35 if HEND<3 else 0.55});
 tl.to("#title span",{{opacity:0,y:-6,duration:0.45,ease:"power1.in"}},{HEND});

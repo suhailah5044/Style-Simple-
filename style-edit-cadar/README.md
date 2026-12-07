@@ -20,17 +20,20 @@ Template HyperFrames 9:16 (1080x1920, 50.7s). Footage asal tak diubah warna, tia
 - `v2` — overlay pilihan (ikut susunan): Floral Design 🌼 · Soft & Cooling Fabric · 360° Elastic Fit ·
   No Loose Corners! · Easy Wash & Care · Long Lasting Colour · Sweet Dreams, Comfy Nights ✨
 
-### Versi hook paling kuat di depan (V3–V6) — `hooks.py`
-Footage sama, disusun semula supaya momen paling kuat jadi pembuka (setiap versi intro lain). Segmen "test fit" & "seriously cantik" dibuang → 43s.
-Motion lembut pada setiap sambungan baru + cut asal. Teks kata kunci ikut segmen (posisi sama yang dah disemak).
+### Hook paling kuat di depan — setiap video intro LAIN (`hooks.py`)
+Footage sama, disusun semula. Setiap video: hook lain, scene kedua lain, susunan badan lain, motion intro lain.
+V1 = susunan asal penuh (50.7s); V2–V6 buang segmen "test fit" & "seriously cantik" (43s).
 
-| Versi | Buka dengan (ucapan asal) | Hook |
-|---|---|---|
-| V3 | "kalau beli dekat mall harga tak akan dapat semurah ini" | Beli kat mall pun / tak dapat harga ni! |
-| V4 | "keliling cadar ni semuanya bergetah, terus fit, terus kemas" | Pasang je, terus / fit & kemas! |
-| V5 | "korang akan dapat satu sarung tilam dan dua sarung bantal" | 1 set dapat / 3 helai terus! (hanya pada shot katil penuh, tak tutup produk) |
-| V6 | "cotton yang bila kita basuh tak mudah pudar warna" | Dah basuh, / warna tak luntur! |
+| Versi | Buka dengan (ucapan asal) | Hook | Scene ke-2 | Motion intro |
+|---|---|---|---|---|
+| V1 | "Serius tak menyesal beli cadar dekat TikTok walaupun harga murah" | Serius tak menyesal / beli cadar ni! | pasang terus kemas | settle |
+| V2 | "Bila nak dapatkan cadar yang murah, yang berkualiti" | Cari cadar murah / tapi berkualiti? | getah keliling fit | driftL |
+| V3 | "Kalau beli dekat mall harga tak akan dapat semurah ini" | Beli kat mall pun / tak dapat harga ni! | tak menyesal beli | rise |
+| V4 | "Keliling cadar ni semuanya bergetah, terus fit, terus kemas" | Pasang je, terus / fit & kemas! | set 3 helai | driftR |
+| V5 | "Korang akan dapat satu sarung tilam dan dua sarung bantal" | 1 set dapat / 3 helai terus! | macam-macam corak | settle |
+| V6 | "Cotton yang bila kita basuh tak mudah pudar warna" | Dah basuh, / warna tak luntur! | jahitan kemas | rise |
 
+V2 guna senarai overlay pilihan (360° Elastic Fit, Long Lasting Colour, …, Sweet Dreams ✨); lain-lain guna senarai utama.
 `python3 hooks.py cut v3` (buat `assets/footage_v3.mp4`) → `python3 build.py v3` → render.
 
 ## Cara guna
