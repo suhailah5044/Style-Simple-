@@ -27,11 +27,11 @@ V={
  "V5": ((52.22,56.68),"Raya nanti,","grab siap-siap!",("R",130,1560),("riser_shimmer","coin"),"rise"),
  "V6": ((48.80,52.20),"Besar, kecil,","semua muat!",("L",150,1000),("ui_blip","ui_confirm"),"slide"),
  "V7": ((6.15,10.85),"Batu-batu dia","cantik sangat!",("L",150,1600),("glass_ting","riser_shimmer"),"pop"),
- "V8": ((63.00,66.40),"Harga murah,","kita memang love!",("R",130,1350),("ui_tap","ui_notif"),"rise"),
+ "V8": ((63.00,66.40),"Cantik kan?","Kita memang love!",("R",130,1350),("ui_tap","ui_notif"),"rise"),
  "V9": ((45.20,48.80),"Pakai hari-hari,","tak luntur warna!",("L",150,1420),("swoosh","ui_confirm"),"pop"),
  "V10":((37.85,41.12),"Tak mudah rosak!","elok sampai kini!",("R",110,1640),("sub_boom","glass_ting"),"slide"),
  "V11":((17.40,21.00),"Ini design","paling terbaru!",("L",150,560),("ui_notif","riser_shimmer"),"rise"),
- "V12":((56.75,59.40),"Grab cepat","sebelum habis!",("R",130,1480),("coin","sub_boom"),"pop"),
+ "V12":((56.75,59.40),"Jangan tunggu,","terus checkout!",("R",130,1480),("coin","sub_boom"),"pop"),
 }
 HEND={"V6":2.7,"V11":2.8}
 VOL={"sub_boom":0.5,"swoosh":0.3,"riser_shimmer":0.4,"coin":0.35,"ui_tap":0.45}
