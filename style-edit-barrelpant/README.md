@@ -18,7 +18,7 @@ Ayat lama "Yang tak beli memang rugi" diganti dengan klip baru (ayat penuh hingg
 | V5 | "Serius memang cantik sangat, tak menyesal pun beli." |
 
 ## Overlay
-- **Hook 0–3.5s**: "Stylo Barrel Pant" — Lexend Mega 700, 50px, pop per-perkataan.
+- **Hook 0–3.5s**: "STYLO" (96px) / "Barrel Pant" (64px) — Lexend Mega 800, bayang kuat + lapisan gelap lembut di atas skrin masa intro sahaja supaya jelas.
 - **"Sesuai Untuk Budak Sekolah Rendah!"** keluar tepat masa ayat tu disebut.
 - **9 USP lain** diagih sama rata dalam ruang yang tinggal (~3.3–3.7s setiap satu): Lexend Mega 600 putih 32px, kinetic per-perkataan + garis kecil, tengah atas (safe zone).
 - 🇰🇷 guna subset Noto Color Emoji (`assets/EmojiKR.ttf`).

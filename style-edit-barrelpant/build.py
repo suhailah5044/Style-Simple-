@@ -49,14 +49,19 @@ html,body{{margin:0;background:#000;}}
 .word .k{{display:inline-block;opacity:0;}}
 .emo{{font-family:"EmojiKR";text-shadow:none;}}
 .word .bar{{display:block;height:3px;width:56px;margin:10px auto 0;background:#fff;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.35);transform:scaleX(0);}}
-#title{{position:absolute;top:240px;left:150px;right:150px;text-align:center;z-index:6;color:#fff;font-family:"Lexend Mega",sans-serif;font-weight:700;letter-spacing:-0.04em;text-shadow:0 2px 8px rgba(0,0,0,.45);}}
-#title .l2{{font-size:50px;line-height:1.15;}}
+#hookbg{{position:absolute;left:0;right:0;top:0;height:720px;z-index:5;opacity:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.38) 45%,rgba(0,0,0,0) 100%);}}
+#title{{position:absolute;top:235px;left:110px;right:110px;text-align:center;z-index:6;color:#fff;font-family:"Lexend Mega",sans-serif;font-weight:800;letter-spacing:-0.05em;
+  text-shadow:0 4px 18px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.6);}}
+#title .l1{{font-size:96px;line-height:1.05;}}
+#title .l2{{font-size:64px;line-height:1.1;margin-top:6px;}}
 #title .k{{display:inline-block;opacity:0;}}
 </style></head>
 <body>
 <div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="{DUR}" data-fps="30">
   <div id="cam"><video id="footage" src="assets/footage.mp4" data-start="0" data-duration="{DUR}" data-has-audio="true" data-volume="1"></video></div>
-  <div id="title" class="clip" data-start="0" data-duration="{HOOK}"><div class="l2">{words("Stylo Barrel Pant")}</div></div>
+  <div id="hookbg" class="clip" data-start="0" data-duration="{HOOK+0.1:.2f}"></div>
+  <div id="title" class="clip" data-start="0" data-duration="{HOOK}"><div class="l1">{words("STYLO")}</div><div class="l2">{words("Barrel Pant")}</div></div>
   {chr(10).join("  "+x for x in ov)}
   <audio id="ai1" src="sfx/riser_shimmer.wav" data-start="0.05" data-duration="1.0" data-volume="0.3"></audio>
   <audio id="ai2" src="sfx/sub_boom.wav" data-start="0.4" data-duration="1.0" data-volume="0.4"></audio>
@@ -66,7 +71,10 @@ html,body{{margin:0;background:#000;}}
 <script>
 const tl=gsap.timeline({{paused:true}});
 tl.set("#cam",{{scale:1}},0);
-tl.fromTo("#title .l2 .k",{{opacity:0,scale:.4}},{{opacity:1,scale:1,duration:.4,ease:"back.out(2.8)",stagger:.12}},0.15);
+tl.fromTo("#hookbg",{{opacity:0}},{{opacity:1,duration:.3,ease:"sine.out"}},0);
+tl.fromTo("#title .l1 .k",{{opacity:0,scale:.4}},{{opacity:1,scale:1,duration:.4,ease:"back.out(2.8)"}},0.1);
+tl.fromTo("#title .l2 .k",{{opacity:0,y:24}},{{opacity:1,y:0,duration:.38,ease:"expo.out",stagger:.1}},0.35);
+tl.to("#hookbg",{{opacity:0,duration:.3,ease:"sine.in"}},{HOOK-0.2:.2f});
 tl.to("#title .k",{{opacity:0,y:-10,duration:.22,ease:"power2.in"}},{HOOK-0.25:.2f});
 {chr(10).join(js)}
 tl.set({{}},{{}},{DUR});
