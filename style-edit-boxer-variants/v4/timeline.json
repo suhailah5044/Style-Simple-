@@ -1,0 +1,106 @@
+[
+ {
+  "k": "I",
+  "ov": "4 Pcs Dalam 1 Pack",
+  "side": "C",
+  "start": 0,
+  "end": 2.83,
+  "mot": true
+ },
+ {
+  "k": "A",
+  "ov": "Design Kartun Menarik",
+  "side": "R",
+  "start": 2.83,
+  "end": 6.13,
+  "mot": true
+ },
+ {
+  "k": "B",
+  "ov": "Sesuai Untuk Daily Wear",
+  "side": "R",
+  "start": 6.13,
+  "end": 11.77,
+  "mot": false
+ },
+ {
+  "k": "E",
+  "ov": "Soft & Comfortable",
+  "side": "L",
+  "start": 11.77,
+  "end": 15.86,
+  "mot": false
+ },
+ {
+  "k": "F",
+  "ov": "Harga Mesra Poket!",
+  "side": "L",
+  "start": 15.86,
+  "end": 19.12,
+  "mot": true
+ },
+ {
+  "k": "G",
+  "ov": "Pilihan 27 Design",
+  "side": "R",
+  "start": 19.12,
+  "end": 23.42,
+  "mot": false
+ },
+ {
+  "k": "C",
+  "ov": "Kain Lembut",
+  "side": "R",
+  "start": 23.42,
+  "end": 26.47,
+  "mot": false
+ },
+ {
+  "k": "D",
+  "ov": "",
+  "side": "",
+  "start": 26.47,
+  "end": 28.68,
+  "mot": false
+ },
+ {
+  "k": "J",
+  "ov": "Banyak Pilihan Saiz",
+  "side": "L",
+  "start": 28.68,
+  "end": 32.61,
+  "mot": true
+ },
+ {
+  "k": "L",
+  "ov": "Selesa Dipakai",
+  "side": "L",
+  "start": 32.61,
+  "end": 35.34,
+  "mot": false
+ },
+ {
+  "k": "M",
+  "ov": "Tak Rasa Rimas",
+  "side": "L",
+  "start": 35.34,
+  "end": 38.83,
+  "mot": false
+ },
+ {
+  "k": "N",
+  "ov": "",
+  "side": "",
+  "start": 38.83,
+  "end": 43.0,
+  "mot": false
+ },
+ {
+  "k": "O",
+  "ov": "",
+  "side": "",
+  "start": 43.0,
+  "end": 43.93,
+  "mot": false
+ }
+]
