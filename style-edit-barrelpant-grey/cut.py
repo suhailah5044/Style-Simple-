@@ -1,0 +1,53 @@
+import subprocess,json,sys
+# Video 1 — semua poin unik (ayat ulang dibuang), ayat lengkap sahaja, disusun semula ikut aliran logik.
+# [mula_cakap, habis_cakap, framing]  framing: 1 = penuh, 1.18 = dekat (selang-seli supaya scene sebelah tak sama)
+V={1:[
+ [33.22,37.92],   # HOOK: Korang nak nampak anak korang tu stylo mahal? Pakai barrel pants ni memang cantik, memang stylo.
+ [0.0,3.96],      # Kita tak grab satu, kita grab lagi, kita tambah lagi warna dekat anak, warna grey.
+ [19.58,22.0],    # Kalau tak best, kita tak akan repeat sampai tiga helai.
+ [4.08,9.66],     # Serius cutting barrel pants ni memang cantik, harga bawah dua puluh tapi korang akan dapat cutting yang serius cantik.
+ [9.82,17.82],    # Saya ambil untuk anak 10 tahun & 12 tahun, saiz 150 & 160.
+ [59.56,65.84],   # Depan ada jahitan tertulang, style belon macam ni memang smart, belakang dia macam ni.
+ [45.46,48.08],   # Pinggang dia fully getah, ada kocek kiri dan juga kanan.
+ [28.38,31.52],   # Jahitan kemas, bila anak kita pakai tu memang selesa.
+ [86.2,89.38],    # Ini ringan, breathable, kalau anak nak bergerak tu memang selesa.
+ [89.8,95.6],     # Macam anak saya, dia tak suka jenis kecil-kecil, dia suka jenis macam ni sebab lebih selesa, senang nak bergerak.
+ [31.6,33.02],    # Memang sesuai untuk anak lelaki dan juga perempuan.
+ [52.66,56.84],   # Kalau anak nak matchkan dengan hoodie, dengan t-shirt memang handsome tau.
+ [100.44,104.6],  # Serius memang cantik, ada banyak pilihan warna dekat bakul kuning, pilihan size pun banyak.
+ [105.06,111.72], # Tolonglah grab sebab bila anak pakai auto nampak handsome, auto nampak tinggi, memang love sangat-sangat. Serius memang cantik.
+]}
+X=0.35  # crossfade video lembut; audio: senyap dalam zon crossfade, jadi ayat tak terpotong
+def plan(v):
+    S=V[v];out=[];t=0
+    for i,(a,b) in enumerate(S):
+        pre=0.04 if i==0 else X; post=0.5 if i==len(S)-1 else X
+        L=(b-a)+pre+post
+        out.append(dict(a=a,b=b,pre=pre,post=post,L=L,off=t,speech=[round(t+pre,2),round(t+pre+b-a,2)]))
+        t+=L-X
+    return out,round(t+X,2)
+if __name__=="__main__":
+    import os
+    v=int(sys.argv[1]);P,DUR=plan(v);os.makedirs("segs",exist_ok=True)
+    for i,p in enumerate(P):
+        s=p["a"]-p["pre"];L=p["L"]
+        z=1.0 if i%2==0 else 1.18   # scene sebelah-menyebelah tak sama: penuh <-> dekat
+        cw=int(720/z)//2*2;ch=int(1280/z)//2*2
+        vf=f"crop={cw}:{ch}:{(720-cw)//2}:{int((1280-ch)*0.4)},scale=1080:1920:flags=lanczos,fps=30,format=yuv420p,setsar=1"
+        af=f"afade=t=in:st={max(0,p['pre']-0.03):.3f}:d=0.03,afade=t=out:st={p['pre']+p['b']-p['a']+0.02:.3f}:d=0.05"
+        pad=max(0,-s)   # ayat bermula di 0:00 -> tambah ruang (frame pertama + senyap) supaya tak terpotong
+        if pad: vf=f"tpad=start_duration={pad:.3f}:start_mode=clone,"+vf; af=f"adelay={int(pad*1000)}:all=1,"+af
+        subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{max(0,s):.3f}","-t",f"{L-pad:.3f}","-i","src.mp4","-vf",vf,"-af",af,
+          "-c:v","libx264","-crf","14","-preset","fast","-c:a","pcm_s16le","-ar","48000","-ac","2",f"segs/s{i}.mov"],check=True)
+    ins=[];f=[]
+    for i in range(len(P)): ins+=["-i",f"segs/s{i}.mov"]
+    vl="0:v";al="0:a"
+    for i in range(1,len(P)):
+        f.append(f"[{vl}][{i}:v]xfade=transition=fade:duration={X}:offset={P[i]['off']:.3f}[vx{i}]")
+        f.append(f"[{al}][{i}:a]acrossfade=d={X}:c1=tri:c2=tri[ax{i}]")
+        vl=f"vx{i}";al=f"ax{i}"
+    subprocess.run(["ffmpeg","-v","error","-y",*ins,"-filter_complex",";".join(f),"-map",f"[{vl}]","-map",f"[{al}]",
+      "-c:v","libx264","-crf","15","-preset","medium","-pix_fmt","yuv420p","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709",
+      "-c:a","aac","-b:a","192k","assets/footage.mp4"],check=True)
+    json.dump(dict(dur=DUR,seg=[p["speech"] for p in P]),open("plan.json","w"))
+    print("DUR",DUR,[p["speech"] for p in P])

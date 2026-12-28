@@ -1,0 +1,16 @@
+/src.mp4
+/broll_kids.mov
+/kids.jpg
+/audio.wav
+/words.json
+segs/
+snap/
+.hyperframes/
+assets/footage.mp4
+# gambar/video budak tidak dimasukkan ke git (privasi)
+assets/kids.jpg
+assets/broll_kids.mp4
+out*.mp4
+__pycache__/
+work-*/
+.*hf-transaction*/
