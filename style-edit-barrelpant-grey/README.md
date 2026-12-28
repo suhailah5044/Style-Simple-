@@ -1,12 +1,12 @@
 # Style Edit — Stylo Barrel Pant (Grey + Navy), gaya Gummies
 
-9:16, 1080x1920, ~63s. Sumber: `src.mp4` (114s, 720x1280, dinaikkan ke 1080x1920), B-roll budak: `broll_kids.mov` + `kids.jpg` (tidak dimasukkan ke git atas sebab privasi; letak semula dalam folder ini untuk render).
+9:16, 1080x1920, ~60s. Sumber: `src.mp4` (114s, 720x1280, dinaikkan ke 1080x1920), B-roll budak: `broll_kids.mov` + `kids.jpg` (tidak dimasukkan ke git atas sebab privasi; letak semula dalam folder ini untuk render).
 
 ## Peraturan edit
 - Semua poin yang disebut masuk, **ayat/poin ulang dibuang** (setiap poin sekali sahaja, ambil ayat paling lengkap).
 - **Ayat lengkap sahaja** — potong tepat lepas habis cakap; dalam crossfade audio senyap, jadi tiada ayat separuh.
 - **Disusun semula** ikut aliran logik (bukan urutan rakaman): hook → beli lagi/repeat → cutting & harga → saiz → detail → selesa → unisex → cara pakai → warna/saiz → CTA.
-- **Scene sebelah tak sama**: framing selang-seli penuh ↔ dekat (1.18x), crossfade lembut 0.35s, + B-roll budak pakai.
+- **Scene sebelah tak sama**: framing selang-seli penuh ↔ dekat (1.18x), crossfade pendek 0.12s, potong tepat pada suara (tiada jeda panjang), + B-roll budak pakai.
 
 ## Susunan (cut.py, senarai `V[1]`)
 1. HOOK: "Korang nak nampak anak korang tu stylo mahal? Pakai barrel pants ni memang cantik, memang stylo."

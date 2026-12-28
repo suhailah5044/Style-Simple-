@@ -17,11 +17,24 @@ V={1:[
  [100.44,104.6],  # Serius memang cantik, ada banyak pilihan warna dekat bakul kuning, pilihan size pun banyak.
  [105.06,111.72], # Tolonglah grab sebab bila anak pakai auto nampak handsome, auto nampak tinggi, memang love sangat-sangat. Serius memang cantik.
 ]}
-X=0.35  # crossfade video lembut; audio: senyap dalam zon crossfade, jadi ayat tak terpotong
+X=0.12  # crossfade pendek & lembut; audio senyap dalam zon crossfade -> hampir tiada jeda, ayat tak terpotong
+import numpy as np,wave
+_wf=wave.open("audio.wav");_A=np.frombuffer(_wf.readframes(_wf.getnframes()),np.int16).astype(np.float32)/32768;_SR=_wf.getframerate()
+def _db(t0,t1):
+    i0,i1=int(t0*_SR),int(t1*_SR);x=_A[max(0,i0):i1]
+    return 20*np.log10(np.sqrt(np.mean(x**2))+1e-9) if len(x) else -120
+def tight(a,b,th=-30,w=0.02):
+    # potong tepat pada suara: buang senyap di awal/hujung ayat, tapi jangan lebih dari had Whisper (tak ambil perkataan lain)
+    t=a
+    while t<a+0.25 and _db(t,t+w)<th: t+=w
+    a2=max(a-0.03,t-0.03,0)
+    t=b
+    while t>b-0.25 and _db(t-w,t)<th: t-=w
+    return a2,min(b+0.03,t+0.05)
 def plan(v):
-    S=V[v];out=[];t=0
+    S=[tight(a,b) for a,b in V[v]];out=[];t=0
     for i,(a,b) in enumerate(S):
-        pre=0.04 if i==0 else X; post=0.5 if i==len(S)-1 else X
+        pre=0.02 if i==0 else X; post=0.5 if i==len(S)-1 else X
         L=(b-a)+pre+post
         out.append(dict(a=a,b=b,pre=pre,post=post,L=L,off=t,speech=[round(t+pre,2),round(t+pre+b-a,2)]))
         t+=L-X
