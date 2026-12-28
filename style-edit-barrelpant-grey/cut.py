@@ -9,9 +9,9 @@ V={1:[
  [9.82,17.82],    # Saya ambil untuk anak 10 tahun & 12 tahun, saiz 150 & 160.
  [59.56,65.84],   # Depan ada jahitan tertulang, style belon macam ni memang smart, belakang dia macam ni.
  [45.46,48.08],   # Pinggang dia fully getah, ada kocek kiri dan juga kanan.
- [28.38,31.52],   # Jahitan kemas, bila anak kita pakai tu memang selesa.
+ [28.38,29.36],   # Jahitan kemas.  ("bila anak pakai memang selesa" dibuang — kurangkan "selesa")
  [86.2,89.38],    # Ini ringan, breathable, kalau anak nak bergerak tu memang selesa.
- [89.8,95.6],     # Macam anak saya, dia tak suka jenis kecil-kecil, dia suka jenis macam ni sebab lebih selesa, senang nak bergerak.
+ [89.8,93.86],    # Macam anak saya, dia tak suka jenis kecil-kecil, dia memang suka pakai jenis begini macam ni.  ("sebab lebih selesa…" dibuang)
  [31.6,33.02],    # Memang sesuai untuk anak lelaki dan juga perempuan.
  [52.66,56.84],   # Kalau anak nak matchkan dengan hoodie, dengan t-shirt memang handsome tau.
  [100.44,104.6],  # Serius memang cantik, ada banyak pilihan warna dekat bakul kuning, pilihan size pun banyak.
