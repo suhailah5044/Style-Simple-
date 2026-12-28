@@ -14,3 +14,4 @@ out*.mp4
 __pycache__/
 work-*/
 .*hf-transaction*/
+assets/broll_kids_slow.mp4

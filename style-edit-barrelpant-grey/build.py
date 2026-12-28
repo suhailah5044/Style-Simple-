@@ -1,35 +1,66 @@
 # Gaya gummies: Lexend Mega putih, pop per-perkataan, garis kecil, tiada zoom, warna asal.
 import json
-P=json.load(open("plan.json")); DUR=P["dur"]; SEG=P["seg"]
-HOOK=3.2
-# Teks setiap scene (ikut poin yang disebut) — [scene, teks, sfx, (mula_relatif, tamat_relatif) atau None=seluruh scene]
-T=[
- (0,"Korean Boy Aesthetic <span~class=\"emo\">🇰🇷</span>","ui_blip",(HOOK+0.05-SEG[0][0],None)),
- (1,"Tambah Warna Grey!","ui_notif",None),
- (2,"Repeat Sampai 3 Helai!","sub_boom",None),
- (3,"Wide Leg Cutting!","swoosh",None),
- (4,"Anak 10 & 12 Tahun | Size 150 & 160","ui_tap",None),
- (5,"Simple Fit, Stylish Look!","ui_confirm",None),
- (6,"Pinggang Getah | + Poket Kiri Kanan","ui_blip",None),
- (7,"Jahitan Kemas!","glass_ting",None),
- (8,"Lightweight & Comfy!","ui_notif",None),
- (9,"Loose Fit, | Tak Nampak Sendat!","sub_boom",None),
- (10,"Lelaki & Perempuan | Boleh Pakai!","ui_confirm",None),
- (11,"Easy Match With Anything!","ui_tap",None,"low"),
- (12,"Banyak Colour Options!","coin",None),
- (13,"Auto Nampak Tinggi!","riser_shimmer",(1.6,4.9),"low"),
- (13,"Daily OOTD Approved!","ui_confirm",(5.0,None)),
-]
-BROLL=[("vid","assets/broll_kids.mp4",SEG[11][0]+0.3,3.9),     # budak pakai jaket+seluar masa "match dengan hoodie"
-       ("img","assets/kids.jpg",SEG[13][0]+1.6,3.3)]            # gambar budak masa "auto nampak tinggi"
+P=json.load(open("plan.json")); DUR=P["dur"]; SEG=P["seg"]; KEYS=P["keys"]; SRC=P["src"]; VER=P["ver"]
+# Teks hook setiap versi: (baris kecil, BESAR, baris bawah)
+HOOKS={
+ 1:("Nak Anak Nampak Mahal?","STYLO","Barrel Pant"),
+ 2:("Kalau Tak Best, Takkan","REPEAT 3X","Barrel Pant Ni!"),
+ 3:("Tak Cukup Satu,","BELI LAGI!","Tambah Warna Grey"),
+ 4:("Pakai Je Terus","AUTO TINGGI","& Handsome!"),
+ 5:("Harga Bawah","RM20?!","Cutting Serius Cantik"),
+ 6:("Mami Cari Seluar Anak?","MIX & MATCH","Senang Gila!"),
+ 7:("Anak Tak Suka Ketat?","LOOSE FIT","Barrel Pant"),
+ 8:("Anak Aktif?","RINGAN!","& Breathable"),
+ 9:("Lelaki? Perempuan?","UNISEX","Dua-Dua Boleh!"),
+ 10:("Tengok Cutting Dia!","BELON","Memang Stylo"),
+}
+H0,H1,H2=HOOKS[VER]
+HOOK=min(3.2,max(2.6,SEG[0][1]-SEG[0][0]+0.3))
+# Teks per scene ikut poin. (teks, sfx, [mula,tamat] dalam masa src atau None=seluruh scene, low=teks bawah masa B-roll)
+OVL={
+ "stylo":[("Korean Boy Aesthetic <span~class=\"emo\">🇰🇷</span>","ui_blip",None)],
+ "grab":[("Tambah Warna Grey!","ui_notif",None)],
+ "rep3":[("Repeat Sampai 3 Helai!","sub_boom",None)],
+ "cut":[("Wide Leg Cutting!","swoosh",None)], "cutA":[("Wide Leg Cutting!","swoosh",None)],
+ "harga":[("Murah Tapi Nampak Mahal!","coin",None)],
+ "size":[("Anak 10 & 12 Tahun | Size 150 & 160","ui_tap",None)],
+ "tulang":[("Simple Fit, Stylish Look!","ui_confirm",None)], "tulangA":[("Jahitan Tertulang Depan!","ui_confirm",None)],
+ "belon":[("Simple Fit, Stylish Look!","ui_confirm",None)],
+ "ping":[("Pinggang Getah | + Poket Kiri Kanan","ui_blip",None)],
+ "jahit":[("Jahitan Kemas!","glass_ting",None)],
+ "ringan":[("Lightweight & Comfy!","ui_notif",None)],
+ "suka":[("Loose Fit, | Tak Nampak Sendat!","sub_boom",None)],
+ "unisex":[("Lelaki & Perempuan | Boleh Pakai!","ui_confirm",None)], "unisex2":[("Lelaki & Perempuan | Boleh Pakai!","ui_confirm",None)],
+ "hoodie":[("Easy Match With Anything!","ui_tap",None,"low")],
+ "mix":[("Easy Match With Anything!","ui_tap",None,"low")],
+ "auto":[("Auto Nampak Tinggi!","riser_shimmer",None,"low")],
+ "warna":[("Banyak Colour Options!","coin",None)],
+ "cta":[("Auto Nampak Tinggi!","riser_shimmer",[106.7,109.95],"low"),("Daily OOTD Approved!","ui_confirm",[110.05,None])],
+ "close":[("Daily OOTD Approved!","ui_confirm",None)],
+}
+def o(i,t): return SEG[i][0]+(t-SRC[i][0])   # masa src -> masa video
+T=[];BROLL=[]
+for i,k in enumerate(KEYS):
+    for row in OVL.get(k,[]):
+        t,sfx,rng=row[:3]; low=len(row)>3
+        s=SEG[i][0]+0.1 if rng is None else o(i,rng[0]); e=SEG[i][1]+0.1 if (rng is None or rng[1] is None) else o(i,rng[1])
+        if i==len(KEYS)-1 and (rng is None or rng[1] is None): e=DUR-0.05
+        if i==0: s=max(s,HOOK+0.05)
+        if e-s<1.0: continue
+        T.append((round(s,2),round(e,2),t,sfx,low))
+    a,b=SEG[i]
+    if k=="hoodie": BROLL.append(("vid","assets/broll_kids.mp4",a+0.3,min(3.9,b-a+0.1)))
+    if k=="mix": BROLL.append(("vid","assets/broll_kids_slow.mp4",0,min(5.9,b+0.05)))   # hook: slow-mo penuh sepanjang ayat
+    if k=="auto": BROLL.append(("img","assets/kids.jpg",0,b+0.05))
+    if k=="cta": BROLL.append(("img","assets/kids.jpg",o(i,106.6),3.4))
+HOOK_LOW=KEYS[0] in("auto","mix")   # hook atas B-roll budak -> teks hook di bawah, tak tutup muka
+def big_size(t):  # muatkan perkataan besar dalam lebar 880px
+    return int(min(128,860/(0.98*max(4,len(t)))))
 VOL={"sub_boom":0.4,"swoosh":0.28,"riser_shimmer":0.32,"coin":0.33,"ui_tap":0.4,"glass_ting":0.32}
 def words(t): return " ".join("<br>" if w=="|" else f'<span class="k">{w.replace("~"," ")}</span>' for w in t.split(" "))
 ov=[];au=[];js=[];br=[]
-for i,row in enumerate(T):
-    sc,t,sfx,rng=row[:4]; cls="word low" if len(row)>4 else "word"   # low = teks di bawah masa B-roll (tak tutup muka budak)
-    a,b=SEG[sc]; s=a+0.1 if rng is None else a+rng[0]; e=(b+0.1 if (rng is None or rng[1] is None) else a+rng[1])
-    if sc==len(SEG)-1 and (rng is None or rng[1] is None): e=DUR-0.05
-    s=round(s,2);e=round(e,2)
+for i,(s,e,t,sfx,low) in enumerate(T):
+    cls="word low" if low else "word"
     ov.append(f'<div id="w{i}" class="clip {cls}" data-start="{s}" data-duration="{round(e-s,2)}"><div class="tx">{words(t)}</div><i class="bar"></i></div>')
     au.append(f'<audio id="a{i}" src="sfx/{sfx}.wav" data-start="{max(0,s-0.02):.2f}" data-duration="1.1" data-volume="{VOL.get(sfx,0.38)}"></audio>')
     js.append(f'tl.fromTo("#w{i} .k",{{opacity:0,y:26,scale:.7}},{{opacity:1,y:0,scale:1,duration:0.34,ease:"back.out(2.2)",stagger:0.07}},{s});')
@@ -39,7 +70,7 @@ for n,(k,src,s,d) in enumerate(BROLL):
     s=round(s,2)
     inner=f'<video id="vb{n}" src="{src}" data-start="{s}" data-duration="{d}" muted></video>' if k=="vid" else f'<img id="ib{n}" src="{src}">'
     br.append(f'<div id="br{n}" class="clip broll" data-start="{s}" data-duration="{d}">{inner}</div>')
-    js.append(f'tl.fromTo("#br{n}",{{opacity:0}},{{opacity:1,duration:0.35,ease:"sine.out"}},{s});')
+    js.append(f'tl.fromTo("#br{n}",{{opacity:0}},{{opacity:1,duration:{0.01 if s<0.05 else 0.3},ease:"sine.out"}},{s});')
     js.append(f'tl.to("#br{n}",{{opacity:0,duration:0.35,ease:"sine.in"}},{s+d-0.35:.2f});')
     if k=="img": js.append(f'tl.fromTo("#ib{n}",{{scale:1.0}},{{scale:1.06,duration:{d},ease:"none"}},{s});')
 html=f'''<!doctype html>
@@ -65,8 +96,10 @@ html,body{{margin:0;background:#000;}}
   background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.42) 50%,rgba(0,0,0,0) 100%);}}
 #title{{position:absolute;top:225px;left:90px;right:90px;text-align:center;z-index:6;color:#fff;font-family:"Lexend Mega",sans-serif;font-weight:800;letter-spacing:-0.05em;
   text-shadow:0 4px 18px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.6);}}
+#title.low{{top:auto;bottom:440px;}}
+#hookbg.low{{top:auto;bottom:0;height:900px;background:linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.42) 50%,rgba(0,0,0,0) 100%);}}
 #title .l0{{font-size:40px;font-weight:700;letter-spacing:-0.04em;margin-bottom:8px;}}
-#title .l1{{font-size:128px;line-height:1.0;}}
+#title .l1{{font-size:128px;line-height:1.0;white-space:nowrap;}}
 #title .l2{{font-size:66px;line-height:1.1;margin-top:8px;}}
 #title .k{{display:inline-block;opacity:0;}}
 </style></head>
@@ -74,8 +107,8 @@ html,body{{margin:0;background:#000;}}
 <div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="{DUR}" data-fps="30">
   <div id="cam"><video id="footage" src="assets/footage.mp4" data-start="0" data-duration="{DUR}" data-has-audio="true" data-volume="1"></video></div>
   {chr(10).join("  "+x for x in br)}
-  <div id="hookbg" class="clip" data-start="0" data-duration="{HOOK+0.1:.2f}"></div>
-  <div id="title" class="clip" data-start="0" data-duration="{HOOK}"><div class="l0">{words("Nak Anak Nampak Mahal?")}</div><div class="l1">{words("STYLO")}</div><div class="l2">{words("Barrel Pant")}</div></div>
+  <div id="hookbg" class="clip{' low' if HOOK_LOW else ''}" data-start="0" data-duration="{HOOK+0.1:.2f}"></div>
+  <div id="title" class="clip{' low' if HOOK_LOW else ''}" data-start="0" data-duration="{HOOK}"><div class="l0">{words(H0)}</div><div class="l1" style="font-size:{big_size(H1)}px">{words(H1)}</div><div class="l2">{words(H2)}</div></div>
   {chr(10).join("  "+x for x in ov)}
   <audio id="ai1" src="sfx/sub_boom.wav" data-start="0.55" data-duration="1.0" data-volume="0.28"></audio>
   {chr(10).join("  "+x for x in au)}
