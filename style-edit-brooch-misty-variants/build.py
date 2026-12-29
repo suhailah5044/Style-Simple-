@@ -2,7 +2,7 @@
 #   -> folder per video: assets/footage.mp4 (dipotong + crossfade) + index.html + timeline.json
 import sys, os, re, shutil, subprocess, json
 import numpy as np, cv2
-from variants import SEG, KICK, CMP, HOOKS, FONTS, VIDEOS, order
+from variants import SEG, KICK, CMP, HOOKS, FONTS, VIDEOS, order, ENHANCED, POPS, POP_AT, cutaways
 
 SRC = sys.argv[1]
 ONLY = sys.argv[2:]
@@ -15,13 +15,14 @@ W, H = 1080, 1920
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTDIR = os.path.join(HERE, "fonts")
 LEXEND = os.path.join(HERE, "..", "style-edit-brooch", "assets", "LexendMega.woff2")
-SFX = os.path.join(HERE, "..", "style-edit-brooch-kelly-variants", "sfx")
+SFX = os.path.join(HERE, "sfx")
+V_POP = 0.10
 FACE = [cv2.CascadeClassifier(cv2.data.haarcascades + n) for n in
         ("haarcascade_frontalface_default.xml", "haarcascade_profileface.xml")]
 
 
 # ---------- potong + sambung smooth ----------
-def cut(seq, out):
+def cut(seq, out, cuts=()):
     fc, bounds, durs = [], [], []
     for i, k in enumerate(seq):
         s, e = SEG[k][:2]
@@ -41,12 +42,19 @@ def cut(seq, out):
         vl, al = f"vx{i}", f"ax{i}"
         bounds.append((seq[i], round(off, 3), round(off + durs[i], 3)))
         total = off + durs[i]
-    if os.path.exists(out) and os.path.exists(out + ".order") and open(out + ".order").read() == " ".join(seq):
+    for j, (nm, cs, cd, ct) in enumerate(cuts):   # cutaway: visual sahaja, suara intro jalan terus
+        fc.append(f"[0:v]trim=start={cs}:duration={cd},setpts=PTS-STARTPTS,scale={W}:{H}:flags=lanczos,setsar=1,"
+                  f"fps={FPS},format=yuva420p,fade=t=in:st=0:d=0.12:alpha=1,fade=t=out:st={cd-0.12:.2f}:d=0.12:alpha=1,"
+                  f"setpts=PTS+{ct}/TB[cw{j}]")
+        fc.append(f"[{vl}][cw{j}]overlay=eof_action=pass:enable='between(t,{ct},{ct+cd:.2f})'[vo{j}]")
+        vl = f"vo{j}"
+    key = " ".join(seq) + " | " + " ".join(f"{c[0]}@{c[3]}" for c in cuts)
+    if os.path.exists(out) and os.path.exists(out + ".order") and open(out + ".order").read() == key:
         return bounds, round(total, 3)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", SRC, "-filter_complex", ";".join(fc),
                     "-map", f"[{vl}]", "-map", f"[{al}]", "-c:v", "libx264", "-crf", "15", "-preset", "fast",
                     "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", out], check=True)
-    open(out + ".order", "w").write(" ".join(seq))
+    open(out + ".order", "w").write(key)
     return bounds, round(total, 3)
 
 
@@ -178,7 +186,7 @@ def balance_hook(fontfile, text, base, maxw=960, ls=-0.01):
 def sentences(txt):
     return [nobreak(s) for s in re.split(r"(?<=[.!?])\s+", txt.strip()) if s]
 
-def html(bounds, dur, ev, hook_lines, hook_box, font, hk):
+def html(bounds, dur, ev, hook_lines, hook_box, font, hk, pops=(), cuts=()):
     fam, ffile, fw, k = font
     kw, kick, row = round(28 * k), round(17 * k), round(21 * k)
     SH = "0 2px 8px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.5)"
@@ -211,6 +219,15 @@ def html(bounds, dur, ev, hook_lines, hook_box, font, hk):
         js.append(f'tl.fromTo("#cam",{{scale:{z0}}},{{scale:{z1},duration:{round(zd,3)},ease:"sine.inOut",immediateRender:false}},{s});')
         if i > 0 and not SEG[seg][2]:
             au.append(f'<audio id="c{i}" src="sfx/soft_whoosh.wav" data-start="{max(0,s-0.2):.2f}" data-duration="0.8" data-volume="{V_WHOOSH}"></audio>')
+    for j, (pa, pb, img, (px, py, ps)) in enumerate(pops):
+        ov.append(f'<div id="p{j}" class="clip pop" style="left:{px}px;top:{py}px;width:{ps}px;height:{ps}px;" '
+                  f'data-start="{pa}" data-duration="{round(pb-pa,2)}"><img src="assets/{img}.png"></div>')
+        js += [f'tl.fromTo("#p{j}",{{opacity:0,scale:.6,rotation:-4}},{{opacity:1,scale:1,rotation:0,duration:.5,ease:"back.out(1.8)"}},{pa:.2f});',
+               f'tl.to("#p{j}",{{scale:1.04,duration:{pb-pa-0.9:.2f},ease:"sine.inOut"}},{pa+0.5:.2f});',
+               f'tl.to("#p{j}",{{opacity:0,scale:.85,duration:.35,ease:"power1.in"}},{pb-0.35:.2f});']
+        au.append(f'<audio id="ap{j}" src="sfx/soft_pop.wav" data-start="{pa:.2f}" data-duration="0.4" data-volume="{V_POP}"></audio>')
+    for j, (nm, cs, cd, ct) in enumerate(cuts):
+        au.append(f'<audio id="ac{j}" src="sfx/soft_whoosh.wav" data-start="{max(0,ct-0.15):.2f}" data-duration="0.8" data-volume="{V_WHOOSH}"></audio>')
     hx, hy, hw, hh = hook_box
     hl = "".join(f'<span class="hl" id="h{j}">{s}</span>' for j, s in enumerate(hook_lines))
     for j in range(len(hook_lines)):
@@ -231,6 +248,8 @@ html,body{{margin:0;background:#000;}}
 .word .bar{{display:block;height:3px;width:52px;background:#fff;border-radius:2px;margin-top:9px;box-shadow:0 1px 4px rgba(0,0,0,.5);transform:scaleX(0);transform-origin:0 50%;}}
 .word .bar.R{{margin-left:auto;transform-origin:100% 50%;}} .word .bar.C{{margin:9px auto 0;transform-origin:50% 50%;}}
 .word .row{{display:block;font-size:{row}px;line-height:1.35;margin-top:10px;opacity:0;}}
+.pop{{position:absolute;z-index:4;border-radius:30px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;}}
+.pop img{{width:100%;height:100%;object-fit:cover;display:block;}}
 #title{{position:absolute;left:{hx}px;top:{hy}px;width:{hw}px;text-align:center;z-index:6;color:#fff;font-family:"{fam}",sans-serif;font-weight:{fw};
   font-size:{hk}px;line-height:1.15;letter-spacing:-0.01em;text-shadow:{SH};}}
 #title .hl{{display:block;opacity:0;margin-bottom:2px;white-space:nowrap;}}
@@ -264,7 +283,8 @@ for name, (first, hook_no, fkey, seed) in VIDEOS.items():
     shutil.copytree(SFX, os.path.join(d, "sfx"), dirs_exist_ok=True)
     seq = order(first, seed)
     foot = os.path.join(d, "assets", "footage.mp4")
-    bounds, dur = cut(seq, foot)
+    cuts = cutaways(first, seed) if name in ENHANCED else []
+    bounds, dur = cut(seq, foot, cuts)
     sp = Space(foot)
     ffile = LEXEND if fkey == "lexend" else os.path.join(FONTDIR, font[1])
     hk, raw = balance_hook(ffile, HOOKS[hook_no], round(30 * font[3]))
@@ -276,7 +296,23 @@ for name, (first, hook_no, fkey, seed) in VIDEOS.items():
         side, box = pick(sp, kw_boxes(hgt), a, b, prev)
         prev = (side, box)
         ev.append((a, b, t, g, seg, side, box))
-    open(os.path.join(d, "index.html"), "w").write(html(bounds, dur, ev, lines, hbox, font, hk))
+    pops = []
+    if name in ENHANCED:
+        for i, (seg, s0, e0) in enumerate(bounds):
+            if i == 0 or seg not in POP_AT:
+                continue
+            nm = POP_AT[seg]; pt, cx, cy, cs = POPS[nm]
+            png = os.path.join(d, "assets", nm + ".png")
+            if not os.path.exists(png):
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(pt), "-i", SRC, "-frames:v", "1",
+                                "-vf", f"crop={cs}:{cs}:{cx}:{cy},scale=600:600:flags=lanczos", png], check=True)
+            pa = round(s0 + 0.7, 2); pb = round(min(e0 - 0.2, pa + 1.9), 2)
+            if pb - pa < 1.2:
+                continue
+            cand = [("L", (110, 1000, 300, 300)), ("R", (610, 1000, 300, 300))]
+            _, (px, py, pw, ph) = pick(sp, cand, pa, pb)
+            pops.append((pa, pb, nm, (px, py, pw)))
+    open(os.path.join(d, "index.html"), "w").write(html(bounds, dur, ev, lines, hbox, font, hk, pops, cuts))
     json.dump({"order": seq, "hook": hook_no, "font": font[0], "bounds": bounds, "duration": dur,
-               "hook_box": hbox, "hook_px": hk, "events": ev}, open(os.path.join(d, "timeline.json"), "w"), indent=1, ensure_ascii=False)
-    print(f"{name}: {dur}s  font={font[0]}  hook#{hook_no} {hk}px  order={' '.join(seq)}")
+               "hook_box": hbox, "hook_px": hk, "events": ev, "cutaways": cuts, "popups": pops}, open(os.path.join(d, "timeline.json"), "w"), indent=1, ensure_ascii=False)
+    print(f"{name}: {dur}s  font={font[0]}  hook#{hook_no} {hk}px  order={' '.join(seq)}  cuts={[c[0] for c in cuts]}  pops={[p[2] for p in pops]}")

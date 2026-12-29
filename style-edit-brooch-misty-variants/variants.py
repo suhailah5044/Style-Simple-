@@ -79,3 +79,25 @@ def order(first, seed):
         body[i], body[j] = body[j], body[i]
     close = [k for k in CLOSE if k != first]
     return [first] + body + close
+
+
+# ---------- tambahan m02+ : intro scene bertukar + popup ----------
+ENHANCED = {n for n in VIDEOS if n != "m01_tembus_bahu"}
+
+# cutaway intro (video sahaja, suara intro jalan terus): (nama, mula asal, tempoh)
+CUTAWAYS = [("needle", 2.40, 0.9), ("tembus", 35.75, 0.9), ("set", 55.30, 0.9),
+            ("card", 25.00, 0.9), ("chin", 8.40, 0.9)]
+CUT_AT = (1.35, 2.85)          # masa dalam video (s)
+
+# popup gambar produk: nama -> (masa asal, crop x, y, saiz) dalam footage 720x1280
+POPS = {"needle": (3.0, 60, 420, 320), "card": (25.4, 180, 560, 340),
+        "shoulder": (39.2, 380, 680, 300), "set": (46.0, 300, 740, 330)}
+# segmen mana keluar popup (bukan segmen intro)
+POP_AT = {"A": "needle", "D": "shoulder", "E": "card", "L2": "set"}
+
+
+def cutaways(first, seed):
+    s, e = SEG[first][:2]
+    pool = [c for c in CUTAWAYS if c[1] + c[2] < s or c[1] > e]
+    pool = pool[seed % len(pool):] + pool[:seed % len(pool)]
+    return [(c[0], c[1], c[2], t) for c, t in zip(pool[:2], CUT_AT)]
