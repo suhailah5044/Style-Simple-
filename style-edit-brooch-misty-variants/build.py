@@ -145,6 +145,36 @@ def fit_hook(fontfile, lines, base, maxw=960, ls=-0.01):
         size -= 0.5
     return size
 
+def balance_hook(fontfile, text, base, maxw=960, ls=-0.01):
+    """Sama ratakan: bahagi perkataan ke N baris supaya panjang setiap baris hampir sama (min. baris terpanjang).
+    Pilih N paling kecil yang muat pada saiz asas; kalau tak muat 4 baris, kecilkan saiz."""
+    f = TTFont(fontfile); cmap = f.getBestCmap(); hm = f["hmtx"]; upm = f["head"].unitsPerEm
+    def width(t, size):
+        return sum(hm[cmap.get(ord(c), cmap.get(32))][0] for c in t) * size / upm + ls * size * len(t)
+    words = text.split()
+    def best_split(n):
+        from functools import lru_cache
+        @lru_cache(None)
+        def go(i, k):   # (max lebar, senarai baris) untuk words[i:] dalam k baris
+            if k == 1:
+                l = " ".join(words[i:]); return (width(l, 1), (l,))
+            best = None
+            for j in range(i + 1, len(words) - k + 2):
+                l = " ".join(words[i:j]); w = width(l, 1)
+                sub = go(j, k - 1); m = max(w, sub[0])
+                if best is None or m < best[0]:
+                    best = (m, (l,) + sub[1])
+            return best
+        return go(0, n)
+    for n in (2, 3, 4):
+        m, lines = best_split(n)
+        if m * base <= maxw:
+            return base, list(lines)
+    size = base
+    while size > 16 and m * size > maxw:
+        size -= 0.5
+    return size, list(lines)
+
 def sentences(txt):
     return [nobreak(s) for s in re.split(r"(?<=[.!?])\s+", txt.strip()) if s]
 
@@ -236,9 +266,8 @@ for name, (first, hook_no, fkey, seed) in VIDEOS.items():
     foot = os.path.join(d, "assets", "footage.mp4")
     bounds, dur = cut(seq, foot)
     sp = Space(foot)
-    raw = [l for l in re.split(r"(?<=[.!?])\s+", HOOKS[hook_no].strip()) if l]
     ffile = LEXEND if fkey == "lexend" else os.path.join(FONTDIR, font[1])
-    hk = fit_hook(ffile, raw, round(30 * font[3]))
+    hk, raw = balance_hook(ffile, HOOKS[hook_no], round(30 * font[3]))
     lines = [nobreak(l) for l in raw]
     hbox = (60, 240, 960, 0)
     ev, prev = [], None

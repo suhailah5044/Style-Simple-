@@ -13,13 +13,13 @@ html,body{margin:0;background:#000;}
 .word .bar.R{margin-left:auto;transform-origin:100% 50%;} .word .bar.C{margin:9px auto 0;transform-origin:50% 50%;}
 .word .row{display:block;font-size:21px;line-height:1.35;margin-top:10px;opacity:0;}
 #title{position:absolute;left:60px;top:240px;width:960px;text-align:center;z-index:6;color:#fff;font-family:"Poppins",sans-serif;font-weight:600;
-  font-size:28.5px;line-height:1.15;letter-spacing:-0.01em;text-shadow:0 2px 8px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.5);}
+  font-size:30px;line-height:1.15;letter-spacing:-0.01em;text-shadow:0 2px 8px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.5);}
 #title .hl{display:block;opacity:0;margin-bottom:2px;white-space:nowrap;}
 </style></head>
 <body>
 <div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="49.273" data-fps="30">
   <div id="cam"><video id="footage" src="assets/footage.mp4" data-start="0" data-duration="49.273" data-has-audio="true" data-volume="1"></video></div>
-  <div id="title" class="clip" data-start="0" data-duration="5.0"><span class="hl" id="h0">Sis, tudung dah <span style="white-space:nowrap">mahal-mahal.</span></span><span class="hl" id="h1">Jangan main cucuk je!</span><span class="hl" id="h2">Better pilih brooch yang sesuai, baru confident nak pakai <span style="white-space:nowrap">hari-hari.</span></span></div>
+  <div id="title" class="clip" data-start="0" data-duration="5.0"><span class="hl" id="h0">Sis, tudung dah <span style="white-space:nowrap">mahal-mahal.</span> Jangan main cucuk je! Better</span><span class="hl" id="h1">pilih brooch yang sesuai, baru confident nak pakai <span style="white-space:nowrap">hari-hari.</span></span></div>
   <div id="w0" class="clip word" style="left:150px;top:250px;width:430px;text-align:left;" data-start="5.2" data-duration="1.78"><span class="kick">Kelly Long (Shoulder Size)</span><span class="tx">Design panjang, lebih catchy!</span><i class="bar L"></i></div>
   <div id="w1" class="clip word" style="left:500px;top:250px;width:430px;text-align:right;" data-start="7.3" data-duration="3.5"><span class="kick">Kelly Baby (Mini Size)</span><span class="tx">Saiz mini, cute sangat!</span><i class="bar R"></i></div>
   <div id="w2" class="clip word" style="left:150px;top:250px;width:430px;text-align:left;" data-start="11.24" data-duration="3.12"><span class="kick">Kelly Baby (Mini Size)</span><span class="tx">Stainless steel sharp pin</span><i class="bar L"></i></div>
@@ -51,7 +51,6 @@ const tl=gsap.timeline({paused:true});
 tl.set("#cam",{scale:1},0);
 tl.fromTo("#h0",{opacity:0,y:14},{opacity:1,y:0,duration:.7,ease:"power2.out"},0.12);
 tl.fromTo("#h1",{opacity:0,y:14},{opacity:1,y:0,duration:.7,ease:"power2.out"},0.67);
-tl.fromTo("#h2",{opacity:0,y:14},{opacity:1,y:0,duration:.7,ease:"power2.out"},1.22);
 tl.to("#title .hl",{opacity:0,y:-6,duration:.45,ease:"power1.in",stagger:.06},4.4);
 tl.fromTo("#w0 .kick",{opacity:0,y:10},{opacity:.92,y:0,duration:0.6,ease:"power2.out"},5.20);
 tl.to("#w0 .kick",{opacity:0,y:-6,duration:0.45,ease:"power1.in"},6.53);
