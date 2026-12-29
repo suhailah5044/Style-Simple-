@@ -23,6 +23,51 @@ Gaya: sama macam `style-edit-brooch-variants/` — Lexend Mega, motion slow, SFX
 | L2 | 50.87–55.12 | "Lagi-lagi nak raya ni — tak nak baju rosak, tak nak tudung rosak, tudung mama tu rosak." | pegang kotak + set |
 | L3 | 55.38–56.40 | "Grab this one!" | close-up kad set |
 
+## 2. Set 10 video (terkini)
+
+Gambar: `storyboard/storyboard_1.jpg` (m01–m05), `storyboard/storyboard_2.jpg` (m06–m10).
+
+- **Intro**: klip suara paling kuat, **berbeza untuk setiap video** (10 intro lain-lain).
+- **Hook 0–5s**: teks user sebijik, setiap ayat satu baris.
+- **Scene tengah**: 2–3 scene ditukar tempat setiap video (tak sama susunan). Penutup tetap: I1 → IJ → L1 → L2 → L3.
+- **Ayat habis**: segmen dipotong di senyap antara ayat. Dibuang: "Sekali cucuk terus lalu" (ulang), "Ada macam-macam…" (kurang jelas).
+- **Sambungan smooth**: crossfade 0.18s video + audio di setiap cut.
+- **Font**: lain setiap video, saiz kecil (kata kunci ~28px, label 17px, hook ~30px).
+- **Ruang kosong**: kedudukan teks dipilih automatik setiap scene (elak muka, tangan bergerak, UI TikTok).
+- **Teks USP**: label *Kelly Baby (Mini Size)* atas teks Baby (demo dagu, 0–26s asal), *Kelly Long (Shoulder Size)* atas teks Long (demo bahu, 27–44s asal), overlay perbandingan masa pegang kedua-dua.
+
+| Video | Intro | Hook | Font | Susunan |
+|---|---|---|---|---|
+| `m01_tembus_bahu` | **H** | #2 — Sis, tudung dah mahal-mahal. Jangan main cucuk je! Better pilih brooch yang sesuai, baru confident nak pakai hari-hari. | Poppins | H A C B G E D F I1 IJ L1 L2 L3 |
+| `m02_jarum_sharp` | **B** | #6 — Girls, jangan tengok design sahaja. Check pin dia juga! Kita nak cantik, but at the same time nak jaga tudung. | Montserrat | B A F D E C H G I1 IJ L1 L2 L3 |
+| `m03_nak_raya` | **L2** | #1 — Girls, kalau sayang your tudung, please choose your brooch wisely. Cantik tu penting, but kena jaga kain sekali tau! | Playfair Display | L2 F B A D E C H G I1 IJ L1 L3 |
+| `m04_tak_sangkut` | **C** | #9 — Kalau jenis suka pakai tudung lembut, please be careful pilih brooch. Tak naklah kain mudah tersangkut bila buka nanti! | DM Sans | C A B H D F G E I1 IJ L1 L2 L3 |
+| `m05_jaga_tudung` | **D** | #4 — Kalau tudung favourite, mestilah nak jaga elok-elok. So pilih brooch yang cantik and suitable dengan material tudung! | Quicksand | D A F B G C E H I1 IJ L1 L2 L3 |
+| `m06_small_useful` | **F** | #5 — Seriously, brooch ni nampak small. Tapi boleh buat outfit nampak extra pretty! Just make sure pilih pin yang sesuai. | Nunito | F A E C D H G B I1 IJ L1 L2 L3 |
+| `m07_bahagian_tebal` | **G** | #3 — Eh korang, pernah tak buka brooch? Sekali benang tudung ikut tertarik! Sebab tu pin design pun kena alert tau! | Josefin Sans | G F B D H E A C I1 IJ L1 L2 L3 |
+| `m08_layering` | **E** | #8 — Simple brooch, but look so pretty! Senang nak match dengan tudung. Daily wear pun nampak more polished! | Outfit | E A B C G H D F I1 IJ L1 L2 L3 |
+| `m09_reminder` | **IJ** | #10 — This is your reminder, girls! Jangan asal cantik terus grab. Choose wisely sebab tudung pun kena jaga! | Sora | IJ A H F D E B G C I1 L1 L2 L3 |
+| `m10_misty_best` | **A** | #7 — Siapa suka collect tudung? Haa, mesti faham feeling ni! Sayang sangat kalau kain tersangkut sebab salah pilih brooch. | Lexend Mega | A B G D C F E H I1 IJ L1 L2 L3 |
+
+Segmen tambahan: **I1** "Memang sangat-sangat recommend." · **IJ** "Kalau korang tengah cari brooch yang betul-betul berkualiti… korang boleh beli set macam ni. Cantik kan?"
+
+## 3. Teks USP ikut segmen
+
+| Segmen | Teks |
+|---|---|
+| B | Kelly Baby (Mini Size) / Stainless steel sharp pin |
+| C | Kelly Baby (Mini Size) / Saiz mini, cute sangat! |
+| D | Kelly Baby (Mini Size) / Glittery design yang cantik |
+| E | Kelly Baby (Mini Size) / Sesuai untuk styling tudung |
+| F | Kelly Baby (Mini Size) / Small size, sweet look |
+| G | Kelly Long (Shoulder Size) / Sesuai untuk styling bahu |
+| H | Kelly Long (Shoulder Size) / Design panjang, lebih catchy! |
+| IJ | Kelly Long (Shoulder Size) / Nampak menyerlah bila pakai → Glittery & sparkling finish → Pilihan warna cantik → **Dua pilihan saiz berbeza** (Kelly Long – Shoulder Size / Kelly Baby – Mini Size) |
+| L1 | Pilih ikut style favourite! |
+| L2 | Available in pretty colours |
+
+*(Seksyen di bawah ialah cadangan awal 4 versi — diganti dengan set 10 video di atas.)*
+
 ## 2. Teks (CADANGAN — tukar kalau ada teks sendiri)
 
 **Hook (0–3.2s), satu untuk setiap versi**
