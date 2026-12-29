@@ -28,12 +28,12 @@ Gaya: sama macam `style-edit-brooch-variants/` — Lexend Mega, motion slow, SFX
 Gambar: `storyboard/storyboard_1.jpg` (m01–m05), `storyboard/storyboard_2.jpg` (m06–m10).
 
 - **Intro**: klip suara paling kuat, **berbeza untuk setiap video** (10 intro lain-lain).
-- **Hook 0–5s**: teks user sebijik, setiap ayat satu baris.
+- **Hook 0–5s**: teks user sebijik, atas tengah, **setiap ayat satu baris penuh** (tak dipecah), saiz sama dalam satu hook (dimuatkan ikut ayat paling panjang).
 - **Scene tengah**: 2–3 scene ditukar tempat setiap video (tak sama susunan). Penutup tetap: I1 → IJ → L1 → L2 → L3.
 - **Ayat habis**: segmen dipotong di senyap antara ayat. Dibuang: "Sekali cucuk terus lalu" (ulang), "Ada macam-macam…" (kurang jelas).
 - **Sambungan smooth**: crossfade 0.18s video + audio di setiap cut.
 - **Font**: lain setiap video, saiz kecil (kata kunci ~28px, label 17px, hook ~30px).
-- **Ruang kosong**: kedudukan teks dipilih automatik setiap scene (elak muka, tangan bergerak, UI TikTok).
+- **Kata kunci**: macam edit sebelum ni — atas (top 250), kiri/kanan 150px dari tepi, berselang; kekal sebelah sama hanya kalau sebelah lain ada muka.
 - **Teks USP**: label *Kelly Baby (Mini Size)* atas teks Baby (demo dagu, 0–26s asal), *Kelly Long (Shoulder Size)* atas teks Long (demo bahu, 27–44s asal), overlay perbandingan masa pegang kedua-dua.
 
 | Video | Intro | Hook | Font | Susunan |

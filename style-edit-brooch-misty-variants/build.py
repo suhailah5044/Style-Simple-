@@ -41,9 +41,12 @@ def cut(seq, out):
         vl, al = f"vx{i}", f"ax{i}"
         bounds.append((seq[i], round(off, 3), round(off + durs[i], 3)))
         total = off + durs[i]
+    if os.path.exists(out) and os.path.exists(out + ".order") and open(out + ".order").read() == " ".join(seq):
+        return bounds, round(total, 3)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", SRC, "-filter_complex", ";".join(fc),
                     "-map", f"[{vl}]", "-map", f"[{al}]", "-c:v", "libx264", "-crf", "15", "-preset", "fast",
                     "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", out], check=True)
+    open(out + ".order", "w").write(" ".join(seq))
     return bounds, round(total, 3)
 
 
@@ -88,16 +91,10 @@ class Space:
         return e * 4 + f * 6 + mv * 8
 
 
-# kotak calon (x, y, w, h) dalam 1080x1920. Elak bar carian atas (<230), UI bawah (>1500), butang kanan.
-KW_W, KW_H = 460, 190
+# kata kunci macam edit sebelum ni: atas (top 250), kiri/kanan 150px dari tepi, berselang.
+KW_W, KW_H = 430, 190
 def kw_boxes(h=KW_H):
-    out = []
-    for name, x in (("L", 110), ("R", W - 110 - KW_W), ("C", (W - KW_W) // 2)):
-        for y in (240, 360, 820, 1040, 1260):
-            if name == "R" and y + h > 820:   # butang TikTok kanan
-                continue
-            out.append((name, (x, y, KW_W, h)))
-    return out
+    return [("L", (150, 250, KW_W, h)), ("R", (W - 150 - KW_W, 250, KW_W, h))]
 
 def hook_boxes(h):
     return [("C", (90, y, 900, h)) for y in (240, 330, 1080, 1220) if y + h < 1500]
@@ -106,8 +103,8 @@ def pick(space, cands, a, b, prev=None):
     best = None
     for name, box in cands:
         s = space.score(box, a, b) + box[1] / H * 0.08       # sikit keutamaan ke atas
-        if prev and prev == (name, box):
-            s += 0.03                                         # elak sentiasa tempat sama
+        if prev and prev[0] == name:
+            s += 0.6           # berselang kiri/kanan macam edit sebelum ni; hanya kekal sebelah sama kalau ada muka
         if best is None or s < best[0]:
             best = (s, name, box)
     return best[1], best[2]
@@ -138,12 +135,22 @@ def nobreak(txt):
     """Perkataan bersambung (hari-hari, mahal-mahal) tak dipecah ke baris lain."""
     return re.sub(r"(\S+-\S+)", r'<span style="white-space:nowrap">\1</span>', txt)
 
+from fontTools.ttLib import TTFont
+def fit_hook(fontfile, lines, base, maxw=960, ls=-0.01):
+    f = TTFont(fontfile); cmap = f.getBestCmap(); hm = f["hmtx"]; upm = f["head"].unitsPerEm
+    def width(t, size):
+        return sum(hm[cmap.get(ord(c), cmap.get(32))][0] for c in t) * size / upm + ls * size * len(t)
+    size = base
+    while size > 16 and max(width(l, size) for l in lines) > maxw:
+        size -= 0.5
+    return size
+
 def sentences(txt):
     return [nobreak(s) for s in re.split(r"(?<=[.!?])\s+", txt.strip()) if s]
 
-def html(bounds, dur, ev, hook_lines, hook_box, font):
+def html(bounds, dur, ev, hook_lines, hook_box, font, hk):
     fam, ffile, fw, k = font
-    kw, kick, row, hk = round(28 * k), round(17 * k), round(21 * k), round(30 * k)
+    kw, kick, row = round(28 * k), round(17 * k), round(21 * k)
     SH = "0 2px 8px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.5)"
     ov, au, js = [], [], []
     for i, (a, b, t, g, seg, side, box) in enumerate(ev):
@@ -196,7 +203,7 @@ html,body{{margin:0;background:#000;}}
 .word .row{{display:block;font-size:{row}px;line-height:1.35;margin-top:10px;opacity:0;}}
 #title{{position:absolute;left:{hx}px;top:{hy}px;width:{hw}px;text-align:center;z-index:6;color:#fff;font-family:"{fam}",sans-serif;font-weight:{fw};
   font-size:{hk}px;line-height:1.32;letter-spacing:-0.01em;text-shadow:{SH};}}
-#title .hl{{display:block;opacity:0;margin-bottom:10px;}}
+#title .hl{{display:block;opacity:0;margin-bottom:8px;white-space:nowrap;}}
 </style></head>
 <body>
 <div id="root" data-composition-id="root" data-width="{W}" data-height="{H}" data-start="0" data-duration="{dur}" data-fps="30">
@@ -229,16 +236,18 @@ for name, (first, hook_no, fkey, seed) in VIDEOS.items():
     foot = os.path.join(d, "assets", "footage.mp4")
     bounds, dur = cut(seq, foot)
     sp = Space(foot)
-    lines = sentences(HOOKS[hook_no])
-    hh = int(len(lines) * 30 * font[3] * 1.32 * 2 + 40)   # anggaran tinggi (baris boleh balut 2)
-    _, hbox = pick(sp, hook_boxes(hh), 0, HOOK_END)
+    raw = [l for l in re.split(r"(?<=[.!?])\s+", HOOKS[hook_no].strip()) if l]
+    ffile = LEXEND if fkey == "lexend" else os.path.join(FONTDIR, font[1])
+    hk = fit_hook(ffile, raw, round(30 * font[3]))
+    lines = [nobreak(l) for l in raw]
+    hbox = (60, 240, 960, 0)
     ev, prev = [], None
     for a, b, t, g, seg in events(bounds, dur):
         hgt = 230 if t == "__CMP__" else KW_H
         side, box = pick(sp, kw_boxes(hgt), a, b, prev)
         prev = (side, box)
         ev.append((a, b, t, g, seg, side, box))
-    open(os.path.join(d, "index.html"), "w").write(html(bounds, dur, ev, lines, hbox, font))
+    open(os.path.join(d, "index.html"), "w").write(html(bounds, dur, ev, lines, hbox, font, hk))
     json.dump({"order": seq, "hook": hook_no, "font": font[0], "bounds": bounds, "duration": dur,
-               "hook_box": hbox, "events": ev}, open(os.path.join(d, "timeline.json"), "w"), indent=1, ensure_ascii=False)
-    print(f"{name}: {dur}s  font={font[0]}  hook#{hook_no}  order={' '.join(seq)}")
+               "hook_box": hbox, "hook_px": hk, "events": ev}, open(os.path.join(d, "timeline.json"), "w"), indent=1, ensure_ascii=False)
+    print(f"{name}: {dur}s  font={font[0]}  hook#{hook_no} {hk}px  order={' '.join(seq)}")
