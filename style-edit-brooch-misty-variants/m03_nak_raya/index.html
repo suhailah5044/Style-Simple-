@@ -12,6 +12,8 @@ html,body{margin:0;background:#000;}
 .word .bar{display:block;height:3px;width:52px;background:#fff;border-radius:2px;margin-top:9px;box-shadow:0 1px 4px rgba(0,0,0,.5);transform:scaleX(0);transform-origin:0 50%;}
 .word .bar.R{margin-left:auto;transform-origin:100% 50%;} .word .bar.C{margin:9px auto 0;transform-origin:50% 50%;}
 .word .row{display:block;font-size:24px;line-height:1.35;margin-top:10px;opacity:0;}
+.pop{position:absolute;z-index:4;border-radius:30px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;}
+.pop img{width:100%;height:100%;object-fit:cover;display:block;}
 #title{position:absolute;left:60px;top:240px;width:960px;text-align:center;z-index:6;color:#fff;font-family:"Playfair Display",sans-serif;font-weight:600;
   font-size:34px;line-height:1.15;letter-spacing:-0.01em;text-shadow:0 2px 8px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.5);}
 #title .hl{display:block;opacity:0;margin-bottom:2px;white-space:nowrap;}
@@ -33,6 +35,8 @@ html,body{margin:0;background:#000;}
   <div id="w10" class="clip word" style="left:150px;top:250px;width:430px;text-align:left;" data-start="41.9" data-duration="1.81"><span class="kick">Kelly Long (Shoulder Size)</span><span class="tx">Pilihan warna cantik</span><i class="bar L"></i></div>
   <div id="w11" class="clip word" style="left:500px;top:250px;width:430px;text-align:right;" data-start="43.83" data-duration="3.73"><span class="tx">Dua pilihan saiz berbeza</span><i class="bar R"></i><span class="row r1">Kelly Long – Shoulder Size</span><span class="row r2">Kelly Baby – Mini Size</span></div>
   <div id="w12" class="clip word" style="left:150px;top:250px;width:430px;text-align:left;" data-start="48.0" data-duration="1.0"><span class="tx">Pilih ikut style favourite!</span><i class="bar L"></i></div>
+  <div id="p0" class="clip pop" style="left:610px;top:1000px;width:300px;height:300px;" data-start="14.45" data-duration="1.9"><img src="assets/shoulder.png"></div>
+  <div id="p1" class="clip pop" style="left:610px;top:1000px;width:300px;height:300px;" data-start="17.53" data-duration="1.9"><img src="assets/card.png"></div>
   <audio id="a_bell" src="sfx/soft_bell.wav" data-start="0.1" data-duration="2.2" data-volume="0.09"></audio>
   <audio id="a0" src="sfx/soft_chime.wav" data-start="5.15" data-duration="1.9" data-volume="0.07"></audio>
   <audio id="a2" src="sfx/soft_chime.wav" data-start="9.35" data-duration="1.9" data-volume="0.07"></audio>
@@ -44,6 +48,10 @@ html,body{margin:0;background:#000;}
   <audio id="c3" src="sfx/soft_whoosh.wav" data-start="11.73" data-duration="0.8" data-volume="0.05"></audio>
   <audio id="c9" src="sfx/soft_whoosh.wav" data-start="36.58" data-duration="0.8" data-volume="0.05"></audio>
   <audio id="c12" src="sfx/soft_whoosh.wav" data-start="48.17" data-duration="0.8" data-volume="0.05"></audio>
+  <audio id="ap0" src="sfx/soft_pop.wav" data-start="14.45" data-duration="0.4" data-volume="0.1"></audio>
+  <audio id="ap1" src="sfx/soft_pop.wav" data-start="17.53" data-duration="0.4" data-volume="0.1"></audio>
+  <audio id="ac0" src="sfx/soft_whoosh.wav" data-start="1.20" data-duration="0.8" data-volume="0.05"></audio>
+  <audio id="ac1" src="sfx/soft_whoosh.wav" data-start="2.70" data-duration="0.8" data-volume="0.05"></audio>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script>
@@ -127,6 +135,12 @@ tl.fromTo("#cam",{scale:1.05},{scale:1.0,duration:1.02,ease:"sine.inOut",immedia
 tl.fromTo("#cam",{scale:1.0},{scale:1.05,duration:9.953,ease:"sine.inOut",immediateRender:false},37.8);
 tl.fromTo("#cam",{scale:1.05},{scale:1.0,duration:0.62,ease:"sine.inOut",immediateRender:false},47.753);
 tl.fromTo("#cam",{scale:1.0},{scale:1.05,duration:0.9,ease:"sine.inOut",immediateRender:false},48.373);
+tl.fromTo("#p0",{opacity:0,scale:.6,rotation:-4},{opacity:1,scale:1,rotation:0,duration:.5,ease:"back.out(1.8)"},14.45);
+tl.to("#p0",{scale:1.04,duration:1.00,ease:"sine.inOut"},14.95);
+tl.to("#p0",{opacity:0,scale:.85,duration:.35,ease:"power1.in"},16.00);
+tl.fromTo("#p1",{opacity:0,scale:.6,rotation:-4},{opacity:1,scale:1,rotation:0,duration:.5,ease:"back.out(1.8)"},17.53);
+tl.to("#p1",{scale:1.04,duration:1.00,ease:"sine.inOut"},18.03);
+tl.to("#p1",{opacity:0,scale:.85,duration:.35,ease:"power1.in"},19.08);
 tl.set({},{},49.273);
 window.__timelines=window.__timelines||{};window.__timelines["root"]=tl;
 </script>
