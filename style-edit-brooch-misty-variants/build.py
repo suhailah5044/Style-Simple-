@@ -202,8 +202,8 @@ html,body{{margin:0;background:#000;}}
 .word .bar.R{{margin-left:auto;transform-origin:100% 50%;}} .word .bar.C{{margin:9px auto 0;transform-origin:50% 50%;}}
 .word .row{{display:block;font-size:{row}px;line-height:1.35;margin-top:10px;opacity:0;}}
 #title{{position:absolute;left:{hx}px;top:{hy}px;width:{hw}px;text-align:center;z-index:6;color:#fff;font-family:"{fam}",sans-serif;font-weight:{fw};
-  font-size:{hk}px;line-height:1.32;letter-spacing:-0.01em;text-shadow:{SH};}}
-#title .hl{{display:block;opacity:0;margin-bottom:8px;white-space:nowrap;}}
+  font-size:{hk}px;line-height:1.15;letter-spacing:-0.01em;text-shadow:{SH};}}
+#title .hl{{display:block;opacity:0;margin-bottom:2px;white-space:nowrap;}}
 </style></head>
 <body>
 <div id="root" data-composition-id="root" data-width="{W}" data-height="{H}" data-start="0" data-duration="{dur}" data-fps="30">
